@@ -27,11 +27,11 @@
       --accent-soft: #f5e6df;
       --accent-on-dark: #f48c56;
       --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-      --shadow-card: 0 1px 2px rgba(23, 23, 21, 0.04), 0 8px 24px rgba(23, 23, 21, 0.03);
+      --shadow-card: 0 1px 2px rgba(23, 23, 21, 0.04), 0 6px 18px rgba(23, 23, 21, 0.03);
     }
 
     *, *::before, *::after {
@@ -48,8 +48,8 @@
       background-color: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 1.0625rem;
-      line-height: 1.6;
+      font-size: 1rem;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
@@ -57,10 +57,10 @@
 
     .wrap {
       width: 100%;
-      max-width: 780px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding-left: clamp(1rem, 4vw, 2rem);
-      padding-right: clamp(1rem, 4vw, 2rem);
+      padding-left: clamp(0.875rem, 2.5vw, 1.75rem);
+      padding-right: clamp(0.875rem, 2.5vw, 1.75rem);
     }
 
     /* Top bar */
@@ -72,24 +72,22 @@
     .topbar-inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      min-height: 3.75rem;
-      gap: 0.75rem;
+      min-height: 3rem;
     }
 
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
-      font-size: 1rem;
+      gap: 0.55rem;
+      font-size: 0.96875rem;
       font-weight: 650;
       letter-spacing: -0.015em;
       color: var(--ink);
     }
 
     .wordmark-mark {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 1.35rem;
+      height: 1.35rem;
       flex-shrink: 0;
       display: block;
     }
@@ -100,12 +98,12 @@
     }
 
     .section {
-      padding-top: clamp(2.75rem, 6.5vw, 4.75rem);
-      padding-bottom: clamp(2.75rem, 6.5vw, 4.75rem);
+      padding-top: clamp(1.5rem, 3vw, 2.35rem);
+      padding-bottom: clamp(1.5rem, 3vw, 2.35rem);
       border-bottom: 1px solid var(--border);
     }
 
-    .section:last-of-type {
+    .section-closing {
       border-bottom: none;
     }
 
@@ -114,29 +112,49 @@
     }
 
     h1 {
-      font-size: clamp(2.125rem, 6.2vw, 3.35rem);
+      font-size: clamp(1.95rem, 4.4vw, 3rem);
       line-height: 1.08;
       letter-spacing: -0.035em;
       font-weight: 750;
-      margin-bottom: 1.25rem;
-      max-width: 18ch;
+      margin-bottom: 0.85rem;
       text-wrap: balance;
     }
 
     h2 {
-      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
       line-height: 1.18;
       letter-spacing: -0.025em;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      align-items: end;
     }
 
     .lead {
-      font-size: clamp(1.0625rem, 2.2vw, 1.2rem);
-      line-height: 1.62;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.55;
       color: var(--ink-muted);
-      max-width: 58ch;
-      margin-bottom: 1.75rem;
+      max-width: 62ch;
+      margin-bottom: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .small-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
     }
 
     /* Buttons */
@@ -145,11 +163,11 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      min-height: 2.875rem;
-      padding: 0.75rem 1.35rem;
+      min-height: 2.75rem;
+      padding: 0.65rem 1.2rem;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 1rem;
+      font-size: 0.96875rem;
       font-weight: 600;
       line-height: 1.25;
       text-decoration: none;
@@ -191,32 +209,19 @@
     }
 
     .btn-icon {
-      width: 1.05rem;
-      height: 1.05rem;
+      width: 1rem;
+      height: 1rem;
       flex-shrink: 0;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.75rem;
-    }
-
-    .small-note {
-      font-size: 0.9375rem;
-      color: var(--ink-muted);
-      margin-bottom: 0;
     }
 
     /* How it works */
     .steps {
       list-style: none;
       padding: 0;
-      margin: 1.5rem 0 0;
+      margin: 0.9rem 0 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 0.75rem;
       counter-reset: step;
     }
 
@@ -224,39 +229,52 @@
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.25rem;
+      padding: 1rem 1.05rem;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.5rem;
       counter-increment: step;
     }
 
     .step-card::before {
       content: "0" counter(step);
       font-family: var(--font-mono);
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--accent);
       background-color: var(--accent-soft);
       width: fit-content;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
     }
 
     .step-card p {
       margin: 0;
       color: var(--ink);
-      font-size: 1rem;
-      line-height: 1.55;
+      font-size: 0.96875rem;
+      line-height: 1.5;
     }
 
     /* Examples */
+    .section-head-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head-inline h2 {
+      margin-bottom: 0;
+    }
+
     .section-tag {
-      font-size: 0.9375rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
-      margin-bottom: 1.5rem;
+      margin: 0;
     }
 
     .examples {
@@ -265,23 +283,23 @@
       margin: 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.875rem;
+      gap: 0.75rem;
     }
 
     .example-item {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.15rem 1.25rem;
+      padding: 0.95rem 1.05rem;
       display: flex;
       align-items: flex-start;
-      gap: 0.9rem;
+      gap: 0.75rem;
       box-shadow: var(--shadow-card);
     }
 
     .example-icon {
-      width: 1.35rem;
-      height: 1.35rem;
+      width: 1.25rem;
+      height: 1.25rem;
       margin-top: 0.15rem;
       flex-shrink: 0;
       color: var(--accent);
@@ -290,15 +308,11 @@
     .example-item p {
       margin: 0;
       color: var(--ink);
-      line-height: 1.55;
+      font-size: 0.96875rem;
+      line-height: 1.5;
     }
 
     /* Calculator */
-    .calc-intro {
-      color: var(--ink-muted);
-      margin-bottom: 1.5rem;
-    }
-
     .calc-shell {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -312,9 +326,13 @@
     }
 
     .calc-noscript {
-      padding: 1.5rem;
+      padding: 1.25rem;
       background-color: var(--bg-subtle);
       color: var(--ink);
+    }
+
+    .calc-noscript p {
+      margin: 0;
     }
 
     .calc-noscript a {
@@ -322,16 +340,21 @@
       font-weight: 600;
     }
 
-    .calc-inputs {
-      padding: clamp(1.1rem, 3.5vw, 1.75rem);
+    .calc-app {
       display: grid;
-      gap: 1.15rem;
+      grid-template-columns: 1fr;
+    }
+
+    .calc-inputs {
+      padding: clamp(0.9rem, 2.5vw, 1.35rem);
+      display: grid;
+      gap: 0.75rem;
     }
 
     .calc-group {
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1rem 1.05rem;
+      padding: 0.7rem 0.9rem 0.8rem;
       margin: 0;
       background-color: var(--bg);
       min-width: 0;
@@ -339,7 +362,7 @@
 
     .calc-group legend {
       font-weight: 650;
-      font-size: 1rem;
+      font-size: 0.9375rem;
       color: var(--ink);
       padding: 0 0.35rem;
       margin-left: -0.35rem;
@@ -348,14 +371,14 @@
     .slider-pair {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.9rem;
-      margin-top: 0.65rem;
+      gap: 0.65rem;
+      margin-top: 0.35rem;
     }
 
     .control-block {
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.3rem;
       min-width: 0;
     }
 
@@ -363,11 +386,11 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
 
     .control-label {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--ink-muted);
       font-weight: 500;
     }
@@ -380,13 +403,13 @@
     .control-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 650;
       color: var(--ink);
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 0.15rem 0.55rem;
+      padding: 0.1rem 0.5rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -394,14 +417,14 @@
     .slider-wrap {
       display: flex;
       align-items: center;
-      min-height: 2.5rem;
+      min-height: 2.1rem;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 0.45rem;
+      height: 0.4rem;
       border-radius: 999px;
       background: linear-gradient(
         to right,
@@ -417,13 +440,13 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 1.45rem;
-      height: 1.45rem;
+      width: 1.3rem;
+      height: 1.3rem;
       border-radius: 50%;
       background: var(--surface);
       border: 2.5px solid var(--accent);
       box-shadow: 0 1px 4px rgba(23, 23, 21, 0.2);
-      transition: transform 120ms ease, box-shadow 120ms ease;
+      transition: transform 120ms ease;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
@@ -431,14 +454,14 @@
     }
 
     input[type="range"]::-moz-range-track {
-      height: 0.45rem;
+      height: 0.4rem;
       border-radius: 999px;
       background: transparent;
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 1.45rem;
-      height: 1.45rem;
+      width: 1.3rem;
+      height: 1.3rem;
       border-radius: 50%;
       background: var(--surface);
       border: 2.5px solid var(--accent);
@@ -449,14 +472,16 @@
     .calc-extras {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.15rem;
-      padding-top: 0.25rem;
+      gap: 0.85rem;
+      align-items: end;
+      padding-top: 0.15rem;
     }
 
     .cost-field {
       display: flex;
       align-items: center;
-      max-width: 15rem;
+      width: 100%;
+      max-width: 14rem;
       background-color: var(--surface);
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
@@ -469,7 +494,7 @@
     }
 
     .cost-prefix {
-      padding: 0.55rem 0.75rem;
+      padding: 0.45rem 0.65rem;
       background-color: var(--bg-subtle);
       color: var(--ink-muted);
       font-family: var(--font-mono);
@@ -480,12 +505,12 @@
 
     .cost-input {
       width: 100%;
-      min-height: 2.65rem;
+      min-height: 2.35rem;
       border: 0;
-      padding: 0.5rem 0.75rem;
+      padding: 0.4rem 0.65rem;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 1rem;
+      font-size: 0.96875rem;
       color: var(--ink);
       background: transparent;
     }
@@ -503,15 +528,16 @@
     .calc-result {
       background-color: var(--surface-dark);
       color: var(--ink-on-dark);
-      padding: clamp(1.35rem, 4vw, 2rem);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      justify-content: center;
+      gap: 0.8rem;
     }
 
     .result-headline {
-      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
-      line-height: 1.15;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.12;
       letter-spacing: -0.025em;
       font-weight: 750;
       font-variant-numeric: tabular-nums;
@@ -524,16 +550,15 @@
     }
 
     .result-detail {
-      font-size: 1.03125rem;
-      line-height: 1.55;
+      font-size: 0.96875rem;
+      line-height: 1.5;
       color: var(--ink-on-dark);
       font-variant-numeric: tabular-nums;
       margin: 0;
-      max-width: 56ch;
     }
 
     .result-cost {
-      font-size: 1.125rem;
+      font-size: 1.0625rem;
       font-weight: 650;
       color: var(--ink-on-dark);
       font-variant-numeric: tabular-nums;
@@ -541,56 +566,67 @@
     }
 
     .result-note {
-      font-size: 0.875rem;
-      line-height: 1.5;
+      font-size: 0.84375rem;
+      line-height: 1.45;
       color: var(--ink-muted-on-dark);
       margin: 0;
-      max-width: 56ch;
     }
 
     .result-action {
-      margin-top: 0.35rem;
+      margin-top: 0.25rem;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.75rem;
     }
 
     [hidden] {
       display: none !important;
     }
 
-    /* How I work */
+    /* Closing band: How I work + Say hello */
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    .how-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .how-body {
+      color: var(--ink-muted);
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+      max-width: 58ch;
+    }
+
     .proof-box {
-      margin-top: 1.25rem;
-      padding: 1.1rem 1.25rem;
+      margin: 0;
+      padding: 0.95rem 1.1rem;
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--accent);
       border-radius: 0 var(--radius-md) var(--radius-md) 0;
       color: var(--ink);
-      max-width: 58ch;
+      font-size: 0.96875rem;
       box-shadow: var(--shadow-card);
     }
 
-    .how-body {
-      max-width: 58ch;
-      color: var(--ink-muted);
-      font-size: 1.0625rem;
-      margin-bottom: 0;
-    }
-
-    /* Contact */
     .contact-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.5rem, 4.5vw, 2.25rem);
+      padding: clamp(1.25rem, 3vw, 1.65rem);
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1rem;
+      justify-content: center;
+      gap: 0.85rem;
     }
 
     .contact-card h2 {
@@ -600,10 +636,10 @@
     /* Footer */
     .site-footer {
       border-top: 1px solid var(--border);
-      padding-top: 1.75rem;
-      padding-bottom: 2.5rem;
+      padding-top: 1.15rem;
+      padding-bottom: 1.5rem;
       color: var(--ink-muted);
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
     }
 
     .site-footer p {
@@ -623,23 +659,58 @@
     /* Narrow phone refinements */
     @media (max-width: 359px) {
       .btn {
-        font-size: 0.9375rem;
-        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        padding: 0.65rem 0.95rem;
       }
     }
 
-    /* Tablet & desktop refinements */
-    @media (min-width: 640px) {
+    /* Small tablet+ */
+    @media (min-width: 560px) {
       .slider-pair {
         grid-template-columns: 1fr 1fr;
-        gap: 1.25rem;
+        gap: 1rem;
+      }
+
+      .calc-extras {
+        grid-template-columns: 1.45fr 0.75fr;
+        gap: 1rem;
+      }
+
+      .cost-field {
+        max-width: none;
       }
     }
 
-    @media (min-width: 768px) {
+    /* Tablet & desktop */
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.45fr 0.75fr;
+        gap: 2.25rem;
+        align-items: center;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        justify-self: end;
+      }
+
       .steps {
         grid-template-columns: repeat(3, 1fr);
-        gap: 1.15rem;
+        gap: 0.95rem;
+      }
+
+      .examples {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.95rem;
+      }
+
+      .calc-app {
+        grid-template-columns: 1.45fr 0.95fr;
+      }
+
+      .closing-grid {
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 1.5rem;
       }
     }
 
@@ -676,9 +747,11 @@
 
   <main>
     <section class="section" aria-labelledby="hero-heading">
-      <div class="wrap">
-        <h1 id="hero-heading">Find where the work breaks. Then automate it.</h1>
-        <p class="lead">I work like a business analyst who builds. I map how your work really happens, write down what it should do, and automate the parts that waste your people's time. Three automations, three weeks, one fixed price.</p>
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="hero-heading">Find where the work breaks. Then automate it.</h1>
+          <p class="lead">I work like a business analyst who builds. I map how your work really happens, write down what it should do, and automate the parts that waste your people's time. Three automations, three weeks, one fixed price.</p>
+        </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="mailto:me@chivner.com">
             <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -711,8 +784,10 @@
 
     <section class="section" aria-labelledby="examples-heading">
       <div class="wrap">
-        <h2 id="examples-heading">The kind of thing I build</h2>
-        <p class="section-tag">Examples of the work, not client results.</p>
+        <div class="section-head-inline">
+          <h2 id="examples-heading">The kind of thing I build</h2>
+          <p class="section-tag">Examples of the work, not client results.</p>
+        </div>
         <ul class="examples">
           <li class="example-item">
             <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -741,8 +816,10 @@
 
     <section class="section" aria-labelledby="calc-heading">
       <div class="wrap">
-        <h2 id="calc-heading">What is the busywork costing you?</h2>
-        <p class="calc-intro">Move the sliders to match a normal week. It does the math.</p>
+        <div class="section-head-inline">
+          <h2 id="calc-heading">What is the busywork costing you?</h2>
+          <p class="section-tag">Move the sliders to match a normal week. It does the math.</p>
+        </div>
 
         <div class="calc-shell">
           <noscript>
@@ -866,17 +943,15 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="work-heading">
-      <div class="wrap">
-        <h2 id="work-heading">How I work</h2>
-        <p class="how-body">I do not sell a platform. I find where the process breaks, build the fix, and hand it over so your people can run it.</p>
-        <p class="proof-box">I did this for a global contracts team: sales and legal, scattered documents, structured data in Salesforce.</p>
-      </div>
-    </section>
+    <div class="section section-closing">
+      <div class="wrap closing-grid">
+        <section class="how-block" aria-labelledby="work-heading">
+          <h2 id="work-heading">How I work</h2>
+          <p class="how-body">I do not sell a platform. I find where the process breaks, build the fix, and hand it over so your people can run it.</p>
+          <p class="proof-box">I did this for a global contracts team: sales and legal, scattered documents, structured data in Salesforce.</p>
+        </section>
 
-    <section class="section" aria-labelledby="contact-heading">
-      <div class="wrap">
-        <div class="contact-card">
+        <section class="contact-card" aria-labelledby="contact-heading">
           <h2 id="contact-heading">Say hello</h2>
           <a class="btn btn-primary" href="mailto:me@chivner.com?subject=Three-week%20sprint">
             <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -886,9 +961,9 @@
             <span>Email me@chivner.com</span>
           </a>
           <p class="small-note">Pricing on request.</p>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
