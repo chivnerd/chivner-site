@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>chivner consulting — Where the work jams, we work it out.</title>
+  <meta name="author" content="Corey Hivner">
   <meta name="description" content="Practical tools and workflows, built together around the real work. No slides, no platform lock-in, no pitch.">
   <meta name="theme-color" content="#08080a">
   <link rel="canonical" href="https://chivner.com/">
@@ -483,6 +484,10 @@
       color: var(--ink);
     }
 
+    .hero-section[data-weather="3"] .hero-intro {
+      color: var(--crimson);
+    }
+
     .hero-section[data-weather="3"] .lead {
       color: #272520;
     }
@@ -532,6 +537,16 @@
       grid-template-columns: 1fr;
       gap: 1.75rem;
       align-items: center;
+    }
+
+    .hero-intro {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--brass);
+      margin-bottom: 0.65rem;
+      transition: color 1000ms ease;
     }
 
     .lead {
@@ -2803,6 +2818,7 @@
       <canvas class="rain-canvas" id="rain-canvas" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
         <div>
+          <p class="hero-intro">I'm Corey Hivner.</p>
           <h1 id="hero-heading">Where the work <span class="h1-break" id="h1-break">jams,</span> we work it out.</h1>
           <p class="lead">Every shop has a few places where good people spend half the afternoon moving the same facts from one screen to another. We sit down with the real work, sort out what ought to happen instead, and build practical tools and workflows together—scoped to fit what you actually need.</p>
           <div class="hero-actions">
@@ -3455,6 +3471,7 @@
               </svg>
               <span data-copy-span>Email me@chivner.com</span>
             </button>
+            <p class="small-note">Goes straight to Corey Hivner.</p>
           </section>
         </div>
       </div>
