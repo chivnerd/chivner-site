@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corey Hivner</title>
+  <meta name="description" content="I find where the work breaks, then automate it. Three automations in three weeks, one fixed price.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171715'/%3E%3Cpath d='M8 16h5l2-4 3 8 2-4h4' fill='none' stroke='%23E36538' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --bg-subtle: #f1ede4;
+      --surface: #ffffff;
+      --surface-dark: #1b1a17;
+      --ink: #171715;
+      --ink-muted: #524e48;
+      --ink-on-dark: #faf8f4;
+      --ink-muted-on-dark: #c7c1b6;
+      --border: #e2ddd3;
+      --border-strong: #cfc8ba;
+      --accent: #b83d14;
+      --accent-hover: #9a310e;
+      --accent-soft: #f5e6df;
+      --accent-on-dark: #f48c56;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      --shadow-card: 0 1px 2px rgba(23, 23, 21, 0.04), 0 8px 24px rgba(23, 23, 21, 0.03);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding-left: clamp(1rem, 4vw, 2rem);
+      padding-right: clamp(1rem, 4vw, 2rem);
+    }
+
+    /* Top bar */
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.75rem;
+      gap: 0.75rem;
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .wordmark-mark {
+      width: 1.5rem;
+      height: 1.5rem;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Sections */
+    main {
+      display: block;
+    }
+
+    .section {
+      padding-top: clamp(2.75rem, 6.5vw, 4.75rem);
+      padding-bottom: clamp(2.75rem, 6.5vw, 4.75rem);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.125rem, 6.2vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 750;
+      margin-bottom: 1.25rem;
+      max-width: 18ch;
+      text-wrap: balance;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.8vw, 2.05rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: clamp(1.0625rem, 2.2vw, 1.2rem);
+      line-height: 1.62;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 2.875rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+      max-width: 100%;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(23, 23, 21, 0.12);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-on-dark {
+      background-color: var(--ink-on-dark);
+      color: var(--ink);
+    }
+
+    .btn-on-dark:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-on-dark:active {
+      transform: translateY(0);
+    }
+
+    .btn-icon {
+      width: 1.05rem;
+      height: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .small-note {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin-bottom: 0;
+    }
+
+    /* How it works */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      counter-reset: step;
+    }
+
+    .step-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      counter-increment: step;
+    }
+
+    .step-card::before {
+      content: "0" counter(step);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      width: fit-content;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    /* Examples */
+    .section-tag {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .examples {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+
+    .example-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .example-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    .example-item p {
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    /* Calculator */
+    .calc-intro {
+      color: var(--ink-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .no-js .calc-app {
+      display: none;
+    }
+
+    .calc-noscript {
+      padding: 1.5rem;
+      background-color: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .calc-noscript a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .calc-inputs {
+      padding: clamp(1.1rem, 3.5vw, 1.75rem);
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .calc-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.05rem;
+      margin: 0;
+      background-color: var(--bg);
+      min-width: 0;
+    }
+
+    .calc-group legend {
+      font-weight: 650;
+      font-size: 1rem;
+      color: var(--ink);
+      padding: 0 0.35rem;
+      margin-left: -0.35rem;
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin-top: 0.65rem;
+    }
+
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .control-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .control-label {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .control-label-strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .control-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+      font-weight: 650;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 0.45rem;
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) var(--pct, 50%),
+        var(--border-strong) var(--pct, 50%),
+        var(--border-strong) 100%
+      );
+      cursor: pointer;
+      margin: 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(23, 23, 21, 0.2);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 0.45rem;
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(23, 23, 21, 0.2);
+      transition: transform 120ms ease;
+    }
+
+    .calc-extras {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      padding-top: 0.25rem;
+    }
+
+    .cost-field {
+      display: flex;
+      align-items: center;
+      max-width: 15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 150ms ease;
+    }
+
+    .cost-field:focus-within {
+      border-color: var(--accent);
+    }
+
+    .cost-prefix {
+      padding: 0.55rem 0.75rem;
+      background-color: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-weight: 650;
+      border-right: 1px solid var(--border);
+      user-select: none;
+    }
+
+    .cost-input {
+      width: 100%;
+      min-height: 2.65rem;
+      border: 0;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .cost-input:focus {
+      outline: none;
+    }
+
+    .cost-field:has(.cost-input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Result panel */
+    .calc-result {
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      padding: clamp(1.35rem, 4vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .result-headline {
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-on-dark);
+      margin: 0;
+    }
+
+    .result-headline.is-empty {
+      color: var(--ink-on-dark);
+    }
+
+    .result-detail {
+      font-size: 1.03125rem;
+      line-height: 1.55;
+      color: var(--ink-on-dark);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      max-width: 56ch;
+    }
+
+    .result-cost {
+      font-size: 1.125rem;
+      font-weight: 650;
+      color: var(--ink-on-dark);
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+    }
+
+    .result-note {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--ink-muted-on-dark);
+      margin: 0;
+      max-width: 56ch;
+    }
+
+    .result-action {
+      margin-top: 0.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* How I work */
+    .proof-box {
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--ink);
+      max-width: 58ch;
+      box-shadow: var(--shadow-card);
+    }
+
+    .how-body {
+      max-width: 58ch;
+      color: var(--ink-muted);
+      font-size: 1.0625rem;
+      margin-bottom: 0;
+    }
+
+    /* Contact */
+    .contact-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 4.5vw, 2.25rem);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .contact-card h2 {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.75rem;
+      padding-bottom: 2.5rem;
+      color: var(--ink-muted);
+      font-size: 0.9375rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .calc-result :focus-visible {
+      outline-color: var(--accent-on-dark);
+    }
+
+    /* Narrow phone refinements */
+    @media (max-width: 359px) {
+      .btn {
+        font-size: 0.9375rem;
+        padding: 0.7rem 1rem;
+      }
+    }
+
+    /* Tablet & desktop refinements */
+    @media (min-width: 640px) {
+      .slider-pair {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .btn-primary:hover,
+      .btn-on-dark:hover,
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="wordmark">
+        <svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#171715"/>
+          <path d="M5.5 12h3.5l1.75-3.25L13.25 15l1.75-3h3.5" stroke="#E36538" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Corey Hivner</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <h1 id="hero-heading">Find where the work breaks. Then automate it.</h1>
+        <p class="lead">I work like a business analyst who builds. I map how your work really happens, write down what it should do, and automate the parts that waste your people's time. Three automations, three weeks, one fixed price.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:me@chivner.com">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Email me@chivner.com</span>
+          </a>
+          <p class="small-note">A 15-minute call. No jargon, no deck.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading">Three weeks, three automations</h2>
+        <ol class="steps">
+          <li class="step-card">
+            <p>We map how the work really happens and find the three worst spots.</p>
+          </li>
+          <li class="step-card">
+            <p>I write down what each fix has to do, build it, and test it on your real work.</p>
+          </li>
+          <li class="step-card">
+            <p>Your team gets simple instructions and 30 days of help.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="examples-heading">
+      <div class="wrap">
+        <h2 id="examples-heading">The kind of thing I build</h2>
+        <p class="section-tag">Examples of the work, not client results.</p>
+        <ul class="examples">
+          <li class="example-item">
+            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 3.75h6.5L18.25 8.5V19a1.25 1.25 0 0 1-1.25 1.25H7A1.25 1.25 0 0 1 5.75 19V5A1.25 1.25 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M13.5 3.75V8.5h4.75M9 12.5h6M9 15.75h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <p>Contracts and documents land in the right system with the key details pulled out.</p>
+          </li>
+          <li class="example-item">
+            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.25 7.5 12 12.75l7.75-5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="3.75" y="5.75" width="16.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+            <p>Requests from email or forms reach the right person with the details filled in.</p>
+          </li>
+          <li class="example-item">
+            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4.25" y="4.75" width="15.5" height="14.5" rx="2" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <p>A weekly summary of what is open and what is late writes itself.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="calc-heading">
+      <div class="wrap">
+        <h2 id="calc-heading">What is the busywork costing you?</h2>
+        <p class="calc-intro">Move the sliders to match a normal week. It does the math.</p>
+
+        <div class="calc-shell">
+          <noscript>
+            <div class="calc-noscript">
+              <p>The calculator needs JavaScript. Email <a href="mailto:me@chivner.com">me@chivner.com</a> and I will do the math with you.</p>
+            </div>
+          </noscript>
+
+          <div class="calc-app">
+            <div class="calc-inputs">
+              <fieldset class="calc-group">
+                <legend>Quotes or proposals written</legend>
+                <div class="slider-pair">
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="quotes-count">Per week</label>
+                      <output class="control-value" id="quotes-count-out" for="quotes-count">10</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="quotes-count" min="0" max="50" step="1" value="10">
+                    </div>
+                  </div>
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="quotes-mins">Minutes each</label>
+                      <output class="control-value" id="quotes-mins-out" for="quotes-mins">30 min</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="quotes-mins" min="5" max="120" step="5" value="30">
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="calc-group">
+                <legend>Invoices or reports sent</legend>
+                <div class="slider-pair">
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="invoices-count">Per week</label>
+                      <output class="control-value" id="invoices-count-out" for="invoices-count">20</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="invoices-count" min="0" max="100" step="1" value="20">
+                    </div>
+                  </div>
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="invoices-mins">Minutes each</label>
+                      <output class="control-value" id="invoices-mins-out" for="invoices-mins">10 min</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="invoices-mins" min="2" max="60" step="1" value="10">
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="calc-group">
+                <legend>Customer follow-ups</legend>
+                <div class="slider-pair">
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="followups-count">Per week</label>
+                      <output class="control-value" id="followups-count-out" for="followups-count">25</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="followups-count" min="0" max="100" step="1" value="25">
+                    </div>
+                  </div>
+                  <div class="control-block">
+                    <div class="control-header">
+                      <label class="control-label" for="followups-mins">Minutes each</label>
+                      <output class="control-value" id="followups-mins-out" for="followups-mins">5 min</output>
+                    </div>
+                    <div class="slider-wrap">
+                      <input type="range" id="followups-mins" min="1" max="30" step="1" value="5">
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="calc-extras">
+                <div class="control-block">
+                  <div class="control-header">
+                    <label class="control-label control-label-strong" for="share-pct">How much of this could a computer do? (My guess is half. Change it.)</label>
+                    <output class="control-value" id="share-pct-out" for="share-pct">50%</output>
+                  </div>
+                  <div class="slider-wrap">
+                    <input type="range" id="share-pct" min="10" max="90" step="5" value="50">
+                  </div>
+                </div>
+
+                <div class="control-block">
+                  <label class="control-label control-label-strong" for="hourly-cost">What an hour costs you (optional)</label>
+                  <div class="cost-field">
+                    <span class="cost-prefix" aria-hidden="true">$</span>
+                    <input class="cost-input" type="number" id="hourly-cost" min="0" step="1" inputmode="decimal" value="">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-result" aria-live="polite">
+              <p class="result-headline" id="result-headline">About 23 hours a month back</p>
+              <p class="result-detail" id="result-detail">That is 45 hours a month on quotes, invoices and follow-ups, and a computer could take about 50% of it.</p>
+              <p class="result-cost" id="result-cost" hidden></p>
+              <p class="result-note">A rough estimate from your own numbers, not a promise. We would check the real numbers in week one.</p>
+              <div class="result-action">
+                <a class="btn btn-on-dark" id="result-email" href="mailto:me@chivner.com?subject=Three-week%20sprint&amp;body=My%20numbers%3A%2010%2Fweek%2C%2020%2Fweek%2C%2025%2Fweek.%20Estimate%3A%20about%2023%20hours%20a%20month.">
+                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Email me@chivner.com about it</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="work-heading">
+      <div class="wrap">
+        <h2 id="work-heading">How I work</h2>
+        <p class="how-body">I do not sell a platform. I find where the process breaks, build the fix, and hand it over so your people can run it.</p>
+        <p class="proof-box">I did this for a global contracts team: sales and legal, scattered documents, structured data in Salesforce.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="contact-card">
+          <h2 id="contact-heading">Say hello</h2>
+          <a class="btn btn-primary" href="mailto:me@chivner.com?subject=Three-week%20sprint">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Email me@chivner.com</span>
+          </a>
+          <p class="small-note">Pricing on request.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Corey Hivner</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WEEKS_PER_MONTH = 4.33;
+
+      const inputs = {
+        quotesCount: document.getElementById('quotes-count'),
+        quotesMins: document.getElementById('quotes-mins'),
+        invoicesCount: document.getElementById('invoices-count'),
+        invoicesMins: document.getElementById('invoices-mins'),
+        followupsCount: document.getElementById('followups-count'),
+        followupsMins: document.getElementById('followups-mins'),
+        sharePct: document.getElementById('share-pct'),
+        hourlyCost: document.getElementById('hourly-cost')
+      };
+
+      const outputs = {
+        quotesCount: document.getElementById('quotes-count-out'),
+        quotesMins: document.getElementById('quotes-mins-out'),
+        invoicesCount: document.getElementById('invoices-count-out'),
+        invoicesMins: document.getElementById('invoices-mins-out'),
+        followupsCount: document.getElementById('followups-count-out'),
+        followupsMins: document.getElementById('followups-mins-out'),
+        sharePct: document.getElementById('share-pct-out')
+      };
+
+      const resultHeadline = document.getElementById('result-headline');
+      const resultDetail = document.getElementById('result-detail');
+      const resultCost = document.getElementById('result-cost');
+      const resultEmail = document.getElementById('result-email');
+
+      const sliders = [
+        inputs.quotesCount,
+        inputs.quotesMins,
+        inputs.invoicesCount,
+        inputs.invoicesMins,
+        inputs.followupsCount,
+        inputs.followupsMins,
+        inputs.sharePct
+      ];
+
+      function updateSliderFill(el) {
+        const min = Number(el.min);
+        const max = Number(el.max);
+        const val = Number(el.value);
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        el.style.setProperty('--pct', pct + '%');
+      }
+
+      function formatCostDisplay(value) {
+        return Number.isInteger(value)
+          ? value.toLocaleString('en-US')
+          : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+
+      function update() {
+        const quotes = Number(inputs.quotesCount.value);
+        const quotesMins = Number(inputs.quotesMins.value);
+        const invoices = Number(inputs.invoicesCount.value);
+        const invoicesMins = Number(inputs.invoicesMins.value);
+        const followups = Number(inputs.followupsCount.value);
+        const followupsMins = Number(inputs.followupsMins.value);
+        const share = Number(inputs.sharePct.value);
+
+        outputs.quotesCount.textContent = quotes;
+        outputs.quotesMins.textContent = quotesMins + ' min';
+        outputs.invoicesCount.textContent = invoices;
+        outputs.invoicesMins.textContent = invoicesMins + ' min';
+        outputs.followupsCount.textContent = followups;
+        outputs.followupsMins.textContent = followupsMins + ' min';
+        outputs.sharePct.textContent = share + '%';
+
+        sliders.forEach(updateSliderFill);
+
+        const weeklyMinutes =
+          quotes * quotesMins +
+          invoices * invoicesMins +
+          followups * followupsMins;
+
+        if (weeklyMinutes === 0) {
+          resultHeadline.textContent = 'Move a slider to start';
+          resultHeadline.classList.add('is-empty');
+          resultDetail.hidden = true;
+          resultDetail.textContent = '';
+          resultCost.hidden = true;
+          resultCost.textContent = '';
+          resultEmail.href = 'mailto:me@chivner.com?subject=' + encodeURIComponent('Three-week sprint');
+          return;
+        }
+
+        const monthlyHoursRaw = (weeklyMinutes * WEEKS_PER_MONTH) / 60;
+        const monthlyHoursRounded = Math.round(monthlyHoursRaw);
+        const hoursBackRaw = monthlyHoursRaw * (share / 100);
+        const hoursBackRounded = Math.round(hoursBackRaw);
+
+        resultHeadline.textContent = 'About ' + hoursBackRounded.toLocaleString('en-US') + ' hours a month back';
+        resultHeadline.classList.remove('is-empty');
+
+        resultDetail.hidden = false;
+        resultDetail.textContent =
+          'That is ' +
+          monthlyHoursRounded.toLocaleString('en-US') +
+          ' hours a month on quotes, invoices and follow-ups, and a computer could take about ' +
+          share +
+          '% of it.';
+
+        const rawCost = inputs.hourlyCost.value.trim();
+        const hourlyCost = rawCost === '' ? NaN : Number(rawCost);
+
+        if (rawCost !== '' && Number.isFinite(hourlyCost) && hourlyCost > 0) {
+          const dollarsMonth = Math.round((hoursBackRaw * hourlyCost) / 10) * 10;
+          resultCost.hidden = false;
+          resultCost.textContent =
+            'At $' +
+            formatCostDisplay(hourlyCost) +
+            ' an hour, about $' +
+            dollarsMonth.toLocaleString('en-US') +
+            ' a month.';
+        } else {
+          resultCost.hidden = true;
+          resultCost.textContent = '';
+        }
+
+        const mailBody =
+          'My numbers: ' +
+          quotes +
+          '/week, ' +
+          invoices +
+          '/week, ' +
+          followups +
+          '/week. Estimate: about ' +
+          hoursBackRounded.toLocaleString('en-US') +
+          ' hours a month.';
+
+        resultEmail.href =
+          'mailto:me@chivner.com?subject=' +
+          encodeURIComponent('Three-week sprint') +
+          '&body=' +
+          encodeURIComponent(mailBody);
+      }
+
+      sliders.forEach(function (el) {
+        el.addEventListener('input', update);
+      });
+      inputs.hourlyCost.addEventListener('input', update);
+
+      update();
+    })();
+  </script>
+</body>
+</html>
