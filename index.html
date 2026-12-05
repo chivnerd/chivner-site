@@ -77,6 +77,23 @@
       min-height: 3rem;
     }
 
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.96875rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .wordmark-mark {
+      width: 1.35rem;
+      height: 1.35rem;
+      flex-shrink: 0;
+      display: block;
+    }
+
     .topbar-link {
       display: inline-flex;
       align-items: center;
@@ -99,23 +116,6 @@
       width: 0.95rem;
       height: 0.95rem;
       flex-shrink: 0;
-    }
-
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.96875rem;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .wordmark-mark {
-      width: 1.35rem;
-      height: 1.35rem;
-      flex-shrink: 0;
-      display: block;
     }
 
     /* Sections */
@@ -283,7 +283,7 @@
       line-height: 1.5;
     }
 
-    /* Examples */
+    /* Section headers */
     .section-head-inline {
       display: flex;
       flex-wrap: wrap;
@@ -303,39 +303,157 @@
       margin: 0;
     }
 
-    .examples {
+    /* Browsable Examples */
+    .examples-grid {
       list-style: none;
       padding: 0;
       margin: 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
-    .example-item {
+    .example-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 0.95rem 1.05rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
+      padding: 1rem 1.1rem;
       box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
     }
 
-    .example-icon {
-      width: 1.25rem;
-      height: 1.25rem;
-      margin-top: 0.15rem;
-      flex-shrink: 0;
+    .example-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .example-tag {
+      display: inline-block;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .example-tag-own {
+      background-color: var(--accent-soft);
       color: var(--accent);
     }
 
-    .example-item p {
-      margin: 0;
+    .example-tag-possible {
+      background-color: var(--bg-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    .example-title {
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      font-weight: 700;
       color: var(--ink);
-      font-size: 0.96875rem;
+      margin: 0;
+    }
+
+    .example-details {
+      margin: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.9375rem;
       line-height: 1.5;
+    }
+
+    .example-row {
+      margin: 0;
+    }
+
+    .example-row dt {
+      display: inline;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .example-row dt::after {
+      content: ": ";
+    }
+
+    .example-row dd {
+      display: inline;
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .example-row-built dd {
+      color: var(--ink);
+    }
+
+    .no-js .examples-controls {
+      display: none;
+    }
+
+    .examples-controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .examples-status {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.84375rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .examples-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      min-width: 2.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .pager-btn:hover:not([aria-disabled="true"]) {
+      background-color: var(--bg-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .pager-btn[aria-current="page"] {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--ink-on-dark);
+    }
+
+    .pager-btn[aria-disabled="true"] {
+      opacity: 0.42;
+      cursor: default;
     }
 
     /* Calculator */
@@ -711,6 +829,11 @@
         font-size: 0.9rem;
         padding: 0.65rem 0.95rem;
       }
+
+      .pager-btn {
+        padding: 0.3rem 0.55rem;
+        min-width: 2.1rem;
+      }
     }
 
     /* Small tablet+ */
@@ -731,6 +854,13 @@
     }
 
     /* Tablet & desktop */
+    @media (min-width: 768px) {
+      .examples-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.95rem;
+      }
+    }
+
     @media (min-width: 820px) {
       .hero-grid {
         grid-template-columns: 1.45fr 0.75fr;
@@ -744,11 +874,6 @@
       }
 
       .steps {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.95rem;
-      }
-
-      .examples {
         grid-template-columns: repeat(3, 1fr);
         gap: 0.95rem;
       }
@@ -840,32 +965,198 @@
     <section class="section" aria-labelledby="examples-heading">
       <div class="wrap">
         <div class="section-head-inline">
-          <h2 id="examples-heading">The kind of thing I build</h2>
-          <p class="section-tag">Examples of the work, not client results.</p>
+          <h2 id="examples-heading">Things I have built, and things I could build for you</h2>
         </div>
-        <ul class="examples">
-          <li class="example-item">
-            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 3.75h6.5L18.25 8.5V19a1.25 1.25 0 0 1-1.25 1.25H7A1.25 1.25 0 0 1 5.75 19V5A1.25 1.25 0 0 1 7 3.75Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
-              <path d="M13.5 3.75V8.5h4.75M9 12.5h6M9 15.75h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-            </svg>
-            <p>Contracts and documents land in the right system with the key details pulled out.</p>
+
+        <ul class="examples-grid" id="examples-list">
+          <li class="example-card" data-entry="1">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">Moving online stores to a modern setup</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Online stores were stuck on older platforms that were slow to change.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>Moved the stores onto modern Shopify storefronts and wrote the playbooks for each type of move.</dd></div>
+            </dl>
           </li>
-          <li class="example-item">
-            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4.25 7.5 12 12.75l7.75-5.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="3.75" y="5.75" width="16.5" height="12.5" rx="2" stroke="currentColor" stroke-width="1.75"/>
-            </svg>
-            <p>Requests from email or forms reach the right person with the details filled in.</p>
+
+          <li class="example-card" data-entry="2">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">From client request to shipped change</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Client requests arrived by hand and had to be logged, sized up and passed along one at a time.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A flow that logs the request, scopes it, turns it into a change for review, and sends the client an update. Built in 2024-2025.</dd></div>
+            </dl>
           </li>
-          <li class="example-item">
-            <svg class="example-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="4.25" y="4.75" width="15.5" height="14.5" rx="2" stroke="currentColor" stroke-width="1.75"/>
-              <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
-            </svg>
-            <p>A weekly summary of what is open and what is late writes itself.</p>
+
+          <li class="example-card" data-entry="3">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">One-line commands for a delivery team</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>A team kept repeating the same multi-step tasks by hand.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A set of 14 reusable commands that turned those steps into one-line actions.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="4">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A first pass at support tickets</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Support tickets waited for a person to look at them.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that took the first pass at each ticket. Built in 2024-2025.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="5">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A daily briefing in a human voice</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>A daily summary read like a machine wrote it, and sometimes sounded more sure than it should.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A daily text that sums up your day in a plain, human voice. Anything the system cannot verify gets left out.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="6">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">Agents with limits on changing themselves</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Agents needed to get better without anyone fixing every problem by hand, and without running loose.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that can propose fixes to their own behavior, with a person approving every change and the interface off limits.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="7">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A family recipe app</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Planning a week of dinners and then shopping for it was scattered across notes and tabs.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A recipe app that scales recipes, builds a grocery list from a week of meals, and never deletes what is already on your list.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="8">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A breathing-pace app with a debrief</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>A breathing routine gave no easy way to see whether it did anything.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>An app that paces the breathing, records each session, and sends a short plain-language debrief afterward.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="9">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A career assessment that reads a resume as evidence</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Resume tools mostly try to polish a resume. Few say what it shows about a person.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A free assessment tool that treats the resume as evidence instead of polishing it.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="10">
+            <div class="example-meta">
+              <span class="example-tag example-tag-own">From my own work</span>
+            </div>
+            <h3 class="example-title">A personal dashboard for training and recovery</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Watch data sat in an app and never turned into a weekly decision.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A dashboard that pulls watch data into a spreadsheet and writes a weekly review.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="11">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">Procedures that run themselves</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>A written procedure only works if someone remembers every step.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A checklist where every step gets an owner, a reminder and a log.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="12">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">A chief of staff for a busy leader</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>A leader's inbox and calendar eat the day, and small decisions get buried.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>An agent that watches the inbox and calendar, drafts replies, flags what needs a decision, and asks before it sends anything.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="13">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">Agents that answer their own questions</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>People email for help with things the agent could work out itself.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that answer their own 'how do I get it to do X' questions before anyone has to ask.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="14">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">Contracts that land in the right system</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Contracts sit in scattered documents and nobody can search them.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A pipeline that files contracts in the right system with the key details pulled out.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="15">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">Requests that reach the right person</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Requests arrive by email or form and get forwarded by hand.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>Routing that sends each request to the right person with the details filled in.</dd></div>
+            </dl>
+          </li>
+
+          <li class="example-card" data-entry="16">
+            <div class="example-meta">
+              <span class="example-tag example-tag-possible">An example of what is possible</span>
+            </div>
+            <h3 class="example-title">A weekly summary that writes itself</h3>
+            <dl class="example-details">
+              <div class="example-row"><dt>Problem</dt><dd>Someone spends Friday afternoon figuring out what is open and what is late.</dd></div>
+              <div class="example-row example-row-built"><dt>Built</dt><dd>A weekly summary of what is open and what is late, written automatically.</dd></div>
+            </dl>
           </li>
         </ul>
+
+        <div class="examples-controls">
+          <p class="examples-status" id="examples-status" aria-live="polite">1–4 of 16</p>
+          <nav class="examples-pager" aria-label="Examples pages">
+            <button type="button" class="pager-btn" id="examples-prev" aria-disabled="true">Previous</button>
+            <button type="button" class="pager-btn" data-page="1" aria-label="Page 1" aria-current="page">1</button>
+            <button type="button" class="pager-btn" data-page="2" aria-label="Page 2">2</button>
+            <button type="button" class="pager-btn" data-page="3" aria-label="Page 3">3</button>
+            <button type="button" class="pager-btn" data-page="4" aria-label="Page 4">4</button>
+            <button type="button" class="pager-btn" id="examples-next" aria-disabled="false">Next</button>
+          </nav>
+        </div>
       </div>
     </section>
 
@@ -1034,6 +1325,56 @@
   </footer>
 
   <script>
+    (function () {
+      const PAGE_SIZE = 4;
+      const cards = Array.from(document.querySelectorAll('#examples-list .example-card'));
+      const totalPages = Math.ceil(cards.length / PAGE_SIZE);
+      const prevBtn = document.getElementById('examples-prev');
+      const nextBtn = document.getElementById('examples-next');
+      const pageBtns = Array.from(document.querySelectorAll('.examples-pager [data-page]'));
+      const statusEl = document.getElementById('examples-status');
+      let currentPage = 1;
+
+      function showExamplesPage(page) {
+        currentPage = Math.max(1, Math.min(totalPages, page));
+        const startIdx = (currentPage - 1) * PAGE_SIZE;
+        const endIdx = Math.min(startIdx + PAGE_SIZE, cards.length);
+
+        cards.forEach(function (card, idx) {
+          card.hidden = idx < startIdx || idx >= endIdx;
+        });
+
+        statusEl.textContent = (startIdx + 1) + '–' + endIdx + ' of ' + cards.length;
+        prevBtn.setAttribute('aria-disabled', String(currentPage === 1));
+        nextBtn.setAttribute('aria-disabled', String(currentPage === totalPages));
+
+        pageBtns.forEach(function (btn) {
+          const btnPage = Number(btn.getAttribute('data-page'));
+          if (btnPage === currentPage) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      prevBtn.addEventListener('click', function () {
+        if (currentPage > 1) showExamplesPage(currentPage - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentPage < totalPages) showExamplesPage(currentPage + 1);
+      });
+
+      pageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showExamplesPage(Number(btn.getAttribute('data-page')));
+        });
+      });
+
+      showExamplesPage(1);
+    })();
+
     (function () {
       const WEEKS_PER_MONTH = 4.33;
 
