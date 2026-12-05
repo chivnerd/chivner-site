@@ -102,6 +102,7 @@
       height: 1.55rem;
       flex-shrink: 0;
       display: block;
+      transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
     }
 
     .topbar-link {
@@ -181,6 +182,7 @@
       opacity: 0.28;
       border-radius: 2px;
       pointer-events: none;
+      transition: height 160ms ease, opacity 160ms ease;
     }
 
     h2 {
@@ -235,6 +237,7 @@
       padding: 1rem 1.1rem;
       position: relative;
       overflow: hidden;
+      transition: transform 160ms ease, box-shadow 160ms ease;
     }
 
     .schematic-card::before {
@@ -251,6 +254,30 @@
       display: block;
       width: 100%;
       height: auto;
+    }
+
+    .skew-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
+
+    .skew-1 {
+      transform: rotate(-3.5deg);
+    }
+
+    .skew-2 {
+      transform: rotate(2.5deg);
+    }
+
+    .skew-3 {
+      transform: rotate(-2.5deg);
+    }
+
+    .skew-box,
+    .hub-frame,
+    .out-box {
+      transition: stroke 200ms ease, fill 200ms ease;
     }
 
     .pulse-dot {
@@ -336,6 +363,7 @@
       width: 1rem;
       height: 1rem;
       flex-shrink: 0;
+      transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
     }
 
     /* How it works — connected station rail */
@@ -346,7 +374,6 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.85rem;
-      counter-reset: step;
       position: relative;
     }
 
@@ -354,17 +381,25 @@
       background-color: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1.05rem 1.1rem;
+      padding: 1rem 1.05rem;
       box-shadow: var(--shadow-hard-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      counter-increment: step;
+      justify-content: space-between;
+      gap: 0.75rem;
       position: relative;
+      overflow: hidden;
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
     }
 
-    .step-card::before {
-      content: "0" counter(step);
+    .step-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .step-badge {
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       font-weight: 800;
@@ -374,9 +409,12 @@
       width: fit-content;
       padding: 0.18rem 0.5rem;
       border-radius: 5px;
+      display: inline-block;
+      transform-origin: center;
+      transition: background-color 200ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .step-card:nth-child(3)::before {
+    .step-card:nth-child(3) .step-badge {
       background-color: var(--green);
     }
 
@@ -384,7 +422,75 @@
       margin: 0;
       color: var(--ink);
       font-size: 0.96875rem;
-      line-height: 1.5;
+      line-height: 1.48;
+    }
+
+    .step-proto {
+      background-color: var(--surface-dark);
+      background-image: radial-gradient(rgba(250, 247, 240, 0.1) 1px, transparent 1px);
+      background-size: 12px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.55rem;
+      transition: opacity 240ms ease, transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    .step-proto svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @keyframes protoScan {
+      0% {
+        transform: translateX(-18px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(220px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes protoPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+
+    .proto-scan {
+      animation: protoScan 2.2s linear infinite;
+    }
+
+    .proto-alert {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: protoPulse 1.5s ease-in-out infinite;
+    }
+
+    .proto-alert-2 {
+      animation-delay: 0.35s;
+    }
+
+    .proto-alert-3 {
+      animation-delay: 0.7s;
+    }
+
+    .proto-check {
+      stroke-dasharray: 20;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 320ms ease;
     }
 
     /* Section headers */
@@ -429,11 +535,6 @@
       transition: transform 140ms ease, box-shadow 140ms ease;
     }
 
-    .example-card:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: var(--shadow-hard);
-    }
-
     .example-meta {
       display: flex;
       align-items: center;
@@ -442,6 +543,7 @@
       padding: 0.55rem 1rem;
       background-color: var(--bg-panel);
       border-bottom: 1.5px solid var(--border);
+      transition: background-color 150ms ease;
     }
 
     .example-tag {
@@ -657,6 +759,7 @@
       margin: 0;
       background-color: var(--surface);
       min-width: 0;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
     }
 
     .calc-group legend {
@@ -667,6 +770,7 @@
       background-color: var(--bg);
       border: 1.5px solid var(--border);
       border-radius: 5px;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
 
     .slider-pair {
@@ -713,6 +817,7 @@
       padding: 0.1rem 0.48rem;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
     .slider-wrap {
@@ -963,6 +1068,7 @@
       border-radius: var(--radius-lg);
       padding: clamp(1.25rem, 3vw, 1.75rem);
       box-shadow: var(--shadow-hard-sm);
+      transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
     .how-body {
@@ -985,6 +1091,7 @@
       align-items: flex-start;
       justify-content: center;
       gap: 0.9rem;
+      transition: transform 150ms ease, box-shadow 150ms ease;
     }
 
     .contact-card h2 {
@@ -1133,6 +1240,170 @@
       }
     }
 
+    /* Pointer-device hover craft */
+    @media (hover: hover) and (pointer: fine) {
+      .wordmark:hover .wordmark-mark {
+        transform: rotate(-6deg) scale(1.08);
+      }
+
+      h1:hover .h1-break::after {
+        height: 0.24em;
+        opacity: 0.42;
+      }
+
+      .schematic-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--border);
+      }
+
+      .schematic-card:hover .skew-node {
+        transform: rotate(0deg);
+      }
+
+      .schematic-card:hover .skew-box {
+        stroke: #4fd1a5;
+        fill: #182c25;
+      }
+
+      .schematic-card:hover .hub-frame {
+        stroke: #4fd1a5;
+      }
+
+      .schematic-card:hover .out-box {
+        fill: #1e3a30;
+      }
+
+      .schematic-card:hover .pulse-dot {
+        animation-duration: 1.35s;
+      }
+
+      .btn:hover .btn-icon {
+        transform: translateX(2px) rotate(-7deg);
+      }
+
+      .step-card {
+        min-height: 13.75rem;
+      }
+
+      .step-top {
+        transform: translateY(2rem);
+      }
+
+      .step-proto {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+        pointer-events: none;
+      }
+
+      .step-card:hover,
+      .step-card:focus-within {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--border);
+      }
+
+      .step-card:hover .step-top,
+      .step-card:focus-within .step-top {
+        transform: translateY(0);
+      }
+
+      .step-card:hover .step-badge,
+      .step-card:focus-within .step-badge {
+        background-color: var(--accent);
+        transform: rotate(360deg) scale(1.1);
+      }
+
+      .step-card:nth-child(3):hover .step-badge,
+      .step-card:nth-child(3):focus-within .step-badge {
+        background-color: var(--green);
+      }
+
+      .step-card:hover .step-proto,
+      .step-card:focus-within .step-proto {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .step-card .proto-check {
+        stroke-dashoffset: 20;
+      }
+
+      .step-card:hover .proto-check-1,
+      .step-card:focus-within .proto-check-1 {
+        stroke-dashoffset: 0;
+        transition-delay: 80ms;
+      }
+
+      .step-card:hover .proto-check-2,
+      .step-card:focus-within .proto-check-2 {
+        stroke-dashoffset: 0;
+        transition-delay: 200ms;
+      }
+
+      .step-card:hover .proto-check-3,
+      .step-card:focus-within .proto-check-3 {
+        stroke-dashoffset: 0;
+        transition-delay: 320ms;
+      }
+
+      .example-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--border);
+      }
+
+      .example-card:has(.example-tag-own):hover .example-meta {
+        background-color: var(--green-soft);
+      }
+
+      .example-card:has(.example-tag-possible):hover .example-meta {
+        background-color: var(--blueprint-soft);
+      }
+
+      .example-card:hover .example-row-built {
+        border-left-width: 3px;
+      }
+
+      .pager-btn:hover:not([aria-disabled="true"]):not([aria-current="page"]) {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .calc-group:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow-hard-sm);
+      }
+
+      .calc-group:hover legend {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .control-block:has(input[type="range"]:hover) .control-value {
+        background-color: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .calc-result:hover .led:not(.is-idle) {
+        box-shadow: 0 0 12px rgba(79, 209, 165, 0.95);
+      }
+
+      .how-block:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--border);
+      }
+
+      .contact-card:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0 var(--accent);
+      }
+
+      .footer-link:hover .social-icon {
+        transform: rotate(-6deg) scale(1.12);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1147,9 +1418,23 @@
       .btn-on-dark:hover,
       .topbar-link:hover,
       .example-card:hover,
+      .step-card:hover,
+      .schematic-card:hover,
+      .how-block:hover,
+      .contact-card:hover,
       .pager-btn:hover,
+      .wordmark:hover .wordmark-mark,
+      .step-card:hover .step-badge,
+      .step-card:hover .step-top,
+      .step-card:hover .step-proto,
+      .btn:hover .btn-icon,
+      .footer-link:hover .social-icon,
       input[type="range"]::-webkit-slider-thumb:hover {
-        transform: none;
+        transform: none !important;
+      }
+
+      .step-card:hover .proto-check {
+        stroke-dashoffset: 0 !important;
       }
     }
   </style>
@@ -1194,20 +1479,26 @@
         <div class="schematic-card" aria-hidden="true">
           <svg class="schematic-svg" viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg">
             <!-- Tangled left inputs -->
-            <g transform="translate(18 22) rotate(-3)">
-              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
-              <path d="M12 12h28M12 20h18" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            <g transform="translate(18 22)">
+              <g class="skew-node skew-1">
+                <rect class="skew-box" width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+                <path d="M12 12h28M12 20h18" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+              </g>
             </g>
-            <g transform="translate(24 82) rotate(2)">
-              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
-              <path d="M12 12h34M12 20h22" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            <g transform="translate(24 82)">
+              <g class="skew-node skew-2">
+                <rect class="skew-box" width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+                <path d="M12 12h34M12 20h22" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+              </g>
             </g>
-            <g transform="translate(16 142) rotate(-2)">
-              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
-              <path d="M12 12h24M12 20h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
-              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            <g transform="translate(16 142)">
+              <g class="skew-node skew-3">
+                <rect class="skew-box" width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+                <path d="M12 12h24M12 20h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+              </g>
             </g>
 
             <!-- Broken / tangled wires left -> hub -->
@@ -1221,7 +1512,7 @@
             <path class="pulse-dot pulse-dot-3" d="M90 158 C 122 158, 118 118, 146 114" stroke="#FF8552" stroke-width="2.2" stroke-dasharray="10 54" stroke-linecap="round"/>
 
             <!-- Center junction / 3-week fix hub -->
-            <rect x="146" y="56" width="68" height="88" rx="10" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.75"/>
+            <rect class="hub-frame" x="146" y="56" width="68" height="88" rx="10" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.75"/>
             <path d="M162 100h10l4-10 6 20 5-10h11" stroke="#FF8552" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="158" cy="69" r="3" fill="#4FD1A5"/>
             <circle cx="168" cy="69" r="3" fill="#FF8552"/>
@@ -1239,17 +1530,17 @@
 
             <!-- Aligned clean outputs -->
             <g transform="translate(266 26)">
-              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <rect class="out-box" width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
               <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
             </g>
             <g transform="translate(266 84)">
-              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <rect class="out-box" width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
               <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
             </g>
             <g transform="translate(266 142)">
-              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <rect class="out-box" width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
               <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
             </g>
@@ -1263,13 +1554,106 @@
         <h2 id="how-heading">Three weeks, three automations</h2>
         <ol class="steps">
           <li class="step-card">
-            <p>We map how the work really happens and find the three worst spots.</p>
+            <div class="step-top">
+              <span class="step-badge" aria-hidden="true">01</span>
+              <p>We map how the work really happens and find the three worst spots.</p>
+            </div>
+            <div class="step-proto" aria-hidden="true">
+              <svg viewBox="0 0 260 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="20" y1="31" x2="240" y2="31" stroke="#FAF7F0" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.35"/>
+                <rect class="proto-scan" x="0" y="6" width="20" height="50" rx="4" fill="#FF8552" opacity="0.16"/>
+                <!-- Node 1 ok -->
+                <rect x="14" y="21" width="22" height="20" rx="4" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.4" opacity="0.7"/>
+                <path d="M21 31h8" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Node 2 spot 1 -->
+                <circle class="proto-alert" cx="72" cy="31" r="15" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect x="61" y="21" width="22" height="20" rx="4" fill="#321C15" stroke="#FF8552" stroke-width="1.6"/>
+                <path d="M72 26v6" stroke="#FF8552" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="72" cy="36" r="1.2" fill="#FF8552"/>
+                <!-- Node 3 spot 2 -->
+                <circle class="proto-alert proto-alert-2" cx="130" cy="31" r="15" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect x="119" y="21" width="22" height="20" rx="4" fill="#321C15" stroke="#FF8552" stroke-width="1.6"/>
+                <path d="M130 26v6" stroke="#FF8552" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="130" cy="36" r="1.2" fill="#FF8552"/>
+                <!-- Node 4 ok -->
+                <rect x="176" y="21" width="22" height="20" rx="4" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.4" opacity="0.7"/>
+                <path d="M183 31h8" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Node 5 spot 3 -->
+                <circle class="proto-alert proto-alert-3" cx="234" cy="31" r="15" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect x="223" y="21" width="22" height="20" rx="4" fill="#321C15" stroke="#FF8552" stroke-width="1.6"/>
+                <path d="M234 26v6" stroke="#FF8552" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="234" cy="36" r="1.2" fill="#FF8552"/>
+              </svg>
+            </div>
           </li>
+
           <li class="step-card">
-            <p>I write down what each fix has to do, build it, and test it on your real work.</p>
+            <div class="step-top">
+              <span class="step-badge" aria-hidden="true">02</span>
+              <p>I write down what each fix has to do, build it, and test it on your real work.</p>
+            </div>
+            <div class="step-proto" aria-hidden="true">
+              <svg viewBox="0 0 260 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Spec doc -->
+                <rect x="12" y="10" width="50" height="42" rx="5" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.4"/>
+                <path d="M21 21h22M21 29h30M21 37h20" stroke="#FF8552" stroke-width="2" stroke-linecap="round"/>
+                <!-- Arrow 1 -->
+                <path d="M70 31h18m-4-4 4 4-4 4" stroke="#FAF7F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+                <!-- Build chip -->
+                <rect x="96" y="14" width="44" height="34" rx="7" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+                <path d="M107 31h5l3-6 4 12 3-6h7" stroke="#FF8552" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Arrow 2 -->
+                <path d="M148 31h18m-4-4 4 4-4 4" stroke="#4FD1A5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                <!-- 3 Real work tests -->
+                <rect x="174" y="8" width="74" height="12" rx="3" fill="#182C25" stroke="#4FD1A5" stroke-width="1.2"/>
+                <path class="proto-check proto-check-1" d="m180 14 2.5 2.5 5-5" stroke="#4FD1A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M194 14h44" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+
+                <rect x="174" y="25" width="74" height="12" rx="3" fill="#182C25" stroke="#4FD1A5" stroke-width="1.2"/>
+                <path class="proto-check proto-check-2" d="m180 31 2.5 2.5 5-5" stroke="#4FD1A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M194 31h38" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+
+                <rect x="174" y="42" width="74" height="12" rx="3" fill="#182C25" stroke="#4FD1A5" stroke-width="1.2"/>
+                <path class="proto-check proto-check-3" d="m180 48 2.5 2.5 5-5" stroke="#4FD1A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M194 48h46" stroke="#FAF7F0" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
           </li>
+
           <li class="step-card">
-            <p>Your team gets simple instructions and 30 days of help.</p>
+            <div class="step-top">
+              <span class="step-badge" aria-hidden="true">03</span>
+              <p>Your team gets simple instructions and 30 days of help.</p>
+            </div>
+            <div class="step-proto" aria-hidden="true">
+              <svg viewBox="0 0 260 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Simple playbook -->
+                <rect x="14" y="9" width="94" height="44" rx="6" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.4"/>
+                <circle cx="26" cy="20" r="3" fill="#4FD1A5"/>
+                <path d="M35 20h60" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="26" cy="31" r="3" fill="#4FD1A5"/>
+                <path d="M35 31h48" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <circle cx="26" cy="42" r="3" fill="#4FD1A5"/>
+                <path d="M35 42h54" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+                <!-- Connector -->
+                <path d="M116 31h16" stroke="#4FD1A5" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+                <!-- 30-day support grid (6 x 5 = 30 days) -->
+                <rect x="140" y="9" width="106" height="44" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.4"/>
+                <circle class="proto-alert" cx="152" cy="19" r="3" fill="#4FD1A5"/>
+                <g fill="#4FD1A5">
+                  <circle cx="170" cy="19" r="2.2"/><circle cx="182" cy="19" r="2.2"/><circle cx="194" cy="19" r="2.2"/><circle cx="206" cy="19" r="2.2"/><circle cx="218" cy="19" r="2.2"/><circle cx="230" cy="19" r="2.2"/>
+                  <circle cx="170" cy="27" r="2.2"/><circle cx="182" cy="27" r="2.2"/><circle cx="194" cy="27" r="2.2"/><circle cx="206" cy="27" r="2.2"/><circle cx="218" cy="27" r="2.2"/><circle cx="230" cy="27" r="2.2"/>
+                  <circle cx="170" cy="35" r="2.2"/><circle cx="182" cy="35" r="2.2"/><circle cx="194" cy="35" r="2.2"/><circle cx="206" cy="35" r="2.2"/><circle cx="218" cy="35" r="2.2"/><circle cx="230" cy="35" r="2.2"/>
+                  <circle cx="170" cy="43" r="2.2"/><circle cx="182" cy="43" r="2.2"/><circle cx="194" cy="43" r="2.2"/><circle cx="206" cy="43" r="2.2"/><circle cx="218" cy="43" r="2.2"/><circle cx="230" cy="43" r="2.2"/>
+                </g>
+                <g fill="#FF8552" opacity="0.9">
+                  <circle cx="152" cy="27" r="2.2"/><circle cx="152" cy="35" r="2.2"/><circle cx="152" cy="43" r="2.2"/>
+                  <circle cx="161" cy="27" r="2.2"/><circle cx="161" cy="35" r="2.2"/><circle cx="161" cy="43" r="2.2"/>
+                </g>
+              </svg>
+            </div>
           </li>
         </ol>
       </div>
