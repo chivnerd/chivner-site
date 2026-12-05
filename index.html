@@ -388,6 +388,13 @@
       box-shadow: 1px 1px 0 var(--crimson-glow);
     }
 
+    .btn.is-copied {
+      background-color: var(--brass) !important;
+      border-color: var(--ink) !important;
+      color: var(--ink) !important;
+      box-shadow: 3px 3px 0 var(--ink) !important;
+    }
+
     .btn-icon {
       width: 1rem;
       height: 1rem;
@@ -2471,6 +2478,13 @@
 
     .site-footer p { margin: 0; }
 
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem 1.25rem;
+    }
+
     .footer-link {
       display: inline-flex;
       align-items: center;
@@ -2775,13 +2789,13 @@
           <h1 id="hero-heading">Where the work <span class="h1-break" id="h1-break">jams,</span> we work it out.</h1>
           <p class="lead">Every shop has a few places where good people spend half the afternoon moving the same facts from one screen to another. We sit down with the real work, sort out what ought to happen instead, and build practical tools and workflows together—scoped to fit what you actually need.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-magnetic href="mailto:me@chivner.com">
+            <button type="button" class="btn btn-primary" data-magnetic data-copy-btn data-copy-text="me@chivner.com" data-copy-label="Email me@chivner.com" data-copied-label="Copied me@chivner.com">
               <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
                 <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>Email me@chivner.com</span>
-            </a>
+              <span data-copy-span>Email me@chivner.com</span>
+            </button>
             <p class="small-note">Fifteen minutes to talk it through. No slides, no pitch.</p>
           </div>
         </div>
@@ -3274,7 +3288,7 @@
         <div class="calc-shell">
           <noscript>
             <div class="calc-noscript">
-              <p>The calculator needs JavaScript. Email <a href="mailto:me@chivner.com">me@chivner.com</a> and I will do the math with you.</p>
+              <p>The calculator needs JavaScript. Email <strong>me@chivner.com</strong> and I will do the math with you.</p>
             </div>
           </noscript>
 
@@ -3401,15 +3415,6 @@
               <p class="result-detail" id="result-detail">That is 45 hours a month on reports, documents and requests, and a computer could take about 50% of it.</p>
               <p class="result-cost" id="result-cost" hidden></p>
               <p class="result-note">A rough count from your own numbers, nothing promised. We check the real work together in week one.</p>
-              <div class="result-action">
-                <a class="btn btn-on-dark" data-magnetic id="result-email" href="mailto:me@chivner.com?subject=Working%20together&amp;body=My%20numbers%3A%2010%20reports%2Fweek%2C%2020%20documents%2Fweek%2C%2025%20requests%2Fweek.%20Estimate%3A%20about%2023%20hours%20a%20month.">
-                  <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
-                    <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Email me@chivner.com about it</span>
-                </a>
-              </div>
             </div>
           </div>
         </div>
@@ -3426,13 +3431,13 @@
 
           <section class="contact-card" data-spotlight aria-labelledby="contact-heading">
             <h2 id="contact-heading">Say hello</h2>
-            <a class="btn btn-on-dark" data-magnetic href="mailto:me@chivner.com?subject=Working%20together">
+            <button type="button" class="btn btn-on-dark" data-magnetic data-copy-btn data-copy-text="me@chivner.com" data-copy-label="Email me@chivner.com" data-copied-label="Copied me@chivner.com">
               <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
                 <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span>Email me@chivner.com</span>
-            </a>
+              <span data-copy-span>Email me@chivner.com</span>
+            </button>
             <p class="small-note">Fixed price, scoped together.</p>
           </section>
         </div>
@@ -3442,13 +3447,21 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© 2026 chivner consulting</p>
-      <a class="footer-link" href="https://www.linkedin.com/in/corey-hivner/" target="_blank" rel="noopener noreferrer" aria-label="Corey Hivner on LinkedIn">
-        <svg class="social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M16.5 2h-13A1.5 1.5 0 0 0 2 3.5v13A1.5 1.5 0 0 0 3.5 18h13a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 16.5 2ZM6.8 15.3H4.5V8.1h2.3v7.2ZM5.65 7.1a1.34 1.34 0 1 1 0-2.68 1.34 1.34 0 0 1 0 2.68Zm9.85 8.2h-2.3v-3.5c0-.84-.02-1.91-1.17-1.91-1.17 0-1.35.91-1.35 1.85v3.56H8.4V8.1h2.2v.98h.03c.31-.58 1.06-1.19 2.18-1.19 2.33 0 2.76 1.53 2.76 3.53v3.88Z"/>
-        </svg>
-        <span>LinkedIn</span>
-      </a>
+      <p>© 2026 chivner consulting &middot; Worthington, OH</p>
+      <div class="footer-links">
+        <a class="footer-link" href="https://github.com/chivnerd" target="_blank" rel="noopener noreferrer" aria-label="Corey Hivner on GitHub">
+          <svg class="social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 10 2Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a class="footer-link" href="https://www.linkedin.com/in/corey-hivner/" target="_blank" rel="noopener noreferrer" aria-label="Corey Hivner on LinkedIn">
+          <svg class="social-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 2h-13A1.5 1.5 0 0 0 2 3.5v13A1.5 1.5 0 0 0 3.5 18h13a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 16.5 2ZM6.8 15.3H4.5V8.1h2.3v7.2ZM5.65 7.1a1.34 1.34 0 1 1 0-2.68 1.34 1.34 0 0 1 0 2.68Zm9.85 8.2h-2.3v-3.5c0-.84-.02-1.91-1.17-1.91-1.17 0-1.35.91-1.35 1.85v3.56H8.4V8.1h2.2v.98h.03c.31-.58 1.06-1.19 2.18-1.19 2.33 0 2.76 1.53 2.76 3.53v3.88Z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
     </div>
   </footer>
 
@@ -3976,7 +3989,6 @@
         const resultHeadline = document.getElementById('result-headline');
         const resultDetail = document.getElementById('result-detail');
         const resultCost = document.getElementById('result-cost');
-        const resultEmail = document.getElementById('result-email');
         const meterFill = document.getElementById('meter-fill');
         const resultLed = document.getElementById('result-led');
         const resultLedLoad = document.getElementById('result-led-load');
@@ -4124,7 +4136,6 @@
             resultDetail.textContent = '';
             resultCost.hidden = true;
             resultCost.textContent = '';
-            resultEmail.href = 'mailto:me@chivner.com?subject=' + encodeURIComponent('Working together');
             return;
           }
 
@@ -4192,23 +4203,6 @@
             resultCost.hidden = true;
             resultCost.textContent = '';
           }
-
-          const mailBody =
-            'My numbers: ' +
-            reports +
-            ' reports/week, ' +
-            docs +
-            ' documents/week, ' +
-            requests +
-            ' requests/week. Estimate: about ' +
-            hoursBackRounded.toLocaleString('en-US') +
-            ' hours a month.';
-
-          resultEmail.href =
-            'mailto:me@chivner.com?subject=' +
-            encodeURIComponent('Working together') +
-            '&body=' +
-            encodeURIComponent(mailBody);
         }
 
         function setActiveChannel(channel, active) {
@@ -4540,6 +4534,58 @@
 
         if (helpBtn) helpBtn.addEventListener('click', cycleHelp);
         if (helpChat) helpChat.addEventListener('click', cycleHelp);
+
+        // Copy-to-clipboard buttons (no annoying mailto: popups)
+        const MAIL_ICON =
+          '<path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>' +
+          '<path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+        const CHECK_ICON =
+          '<path d="m4.5 10.5 3.8 3.8 7.2-8.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).catch(function () {
+              return fallbackCopy(text);
+            });
+          }
+          return Promise.resolve(fallbackCopy(text));
+        }
+
+        function fallbackCopy(text) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+
+        document.querySelectorAll('[data-copy-btn]').forEach(function (btn) {
+          let resetTimer = null;
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-copy-text') || 'me@chivner.com';
+            const span = btn.querySelector('[data-copy-span]');
+            const icon = btn.querySelector('.btn-icon');
+            const origLabel = btn.getAttribute('data-copy-label') || 'Email me@chivner.com';
+            const copiedLabel = btn.getAttribute('data-copied-label') || 'Copied me@chivner.com';
+
+            copyText(text).then(function () {
+              sfx.chime();
+              btn.classList.add('is-copied');
+              if (span) span.textContent = copiedLabel + ' \u2713';
+              if (icon) icon.innerHTML = CHECK_ICON;
+              clearTimeout(resetTimer);
+              resetTimer = setTimeout(function () {
+                btn.classList.remove('is-copied');
+                if (span) span.textContent = origLabel;
+                if (icon) icon.innerHTML = MAIL_ICON;
+              }, 2200);
+            });
+          });
+        });
       })();
     })();
   </script>
