@@ -5,33 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Corey Hivner</title>
   <meta name="description" content="I find where the work breaks, then automate it. Three automations in three weeks, one fixed price.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171715'/%3E%3Cpath d='M8 16h5l2-4 3 8 2-4h4' fill='none' stroke='%23E36538' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141412'/%3E%3Cpath d='M7 16h5l2-5 4 10 2-5h5' fill='none' stroke='%23FF7A45' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     document.documentElement.classList.remove('no-js');
     document.documentElement.classList.add('js');
   </script>
   <style>
     :root {
-      --bg: #f8f6f1;
-      --bg-subtle: #f1ede4;
-      --surface: #ffffff;
-      --surface-dark: #1b1a17;
-      --ink: #171715;
-      --ink-muted: #524e48;
-      --ink-on-dark: #faf8f4;
-      --ink-muted-on-dark: #c7c1b6;
-      --border: #e2ddd3;
-      --border-strong: #cfc8ba;
-      --accent: #b83d14;
-      --accent-hover: #9a310e;
-      --accent-soft: #f5e6df;
-      --accent-on-dark: #f48c56;
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --bg: #f3efe6;
+      --bg-panel: #e8e2d5;
+      --surface: #fffdf8;
+      --surface-dark: #141412;
+      --surface-dark-2: #1e1d1a;
+      --ink: #141412;
+      --ink-muted: #4a4740;
+      --ink-on-dark: #faf7f0;
+      --ink-muted-on-dark: #c5bfb3;
+      --border: #141412;
+      --border-soft: #cec7b8;
+      --accent: #c43b0f;
+      --accent-hover: #a6300a;
+      --accent-soft: #fbe8e0;
+      --accent-on-dark: #ff8552;
+      --green: #1e6b52;
+      --green-soft: #e3f1eb;
+      --green-on-dark: #4fd1a5;
+      --blueprint: #1d4b7a;
+      --blueprint-soft: #e7eef6;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-      --shadow-card: 0 1px 2px rgba(23, 23, 21, 0.04), 0 6px 18px rgba(23, 23, 21, 0.03);
+      --shadow-hard: 3px 3px 0 #141412;
+      --shadow-hard-sm: 2px 2px 0 #141412;
     }
 
     *, *::before, *::after {
@@ -46,6 +53,8 @@
     body {
       margin: 0;
       background-color: var(--bg);
+      background-image: radial-gradient(rgba(20, 20, 18, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 1rem;
@@ -57,7 +66,7 @@
 
     .wrap {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding-left: clamp(0.875rem, 2.5vw, 1.75rem);
       padding-right: clamp(0.875rem, 2.5vw, 1.75rem);
@@ -65,8 +74,9 @@
 
     /* Top bar */
     .topbar {
-      border-bottom: 1px solid var(--border);
-      background-color: var(--bg);
+      border-bottom: 1.5px solid var(--border);
+      background-color: var(--surface);
+      position: relative;
     }
 
     .topbar-inner {
@@ -74,22 +84,22 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      min-height: 3rem;
+      min-height: 3.25rem;
     }
 
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.96875rem;
-      font-weight: 650;
-      letter-spacing: -0.015em;
+      gap: 0.6rem;
+      font-size: 1rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .wordmark-mark {
-      width: 1.35rem;
-      height: 1.35rem;
+      width: 1.55rem;
+      height: 1.55rem;
       flex-shrink: 0;
       display: block;
     }
@@ -98,18 +108,27 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.9rem;
-      font-weight: 550;
-      color: var(--ink-muted);
+      font-size: 0.875rem;
+      font-weight: 650;
+      color: var(--ink);
       text-decoration: none;
-      padding: 0.3rem 0.55rem;
-      border-radius: 6px;
-      transition: color 150ms ease, background-color 150ms ease;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg);
+      box-shadow: var(--shadow-hard-sm);
+      transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
     }
 
     .topbar-link:hover {
-      color: var(--ink);
-      background-color: var(--bg-subtle);
+      background-color: var(--accent-soft);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .topbar-link:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
     }
 
     .social-icon {
@@ -124,9 +143,9 @@
     }
 
     .section {
-      padding-top: clamp(1.5rem, 3vw, 2.35rem);
-      padding-bottom: clamp(1.5rem, 3vw, 2.35rem);
-      border-bottom: 1px solid var(--border);
+      padding-top: clamp(1.65rem, 3.2vw, 2.6rem);
+      padding-bottom: clamp(1.65rem, 3.2vw, 2.6rem);
+      border-bottom: 1.5px solid var(--border);
     }
 
     .section-closing {
@@ -138,49 +157,122 @@
     }
 
     h1 {
-      font-size: clamp(1.95rem, 4.4vw, 3rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      font-weight: 750;
-      margin-bottom: 0.85rem;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
       text-wrap: balance;
     }
 
+    .h1-break {
+      position: relative;
+      display: inline-block;
+    }
+
+    .h1-break::after {
+      content: "";
+      position: absolute;
+      left: -0.04em;
+      right: -0.04em;
+      bottom: 0.08em;
+      height: 0.16em;
+      background-color: var(--accent);
+      opacity: 0.28;
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
     h2 {
-      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      font-weight: 700;
+      font-size: clamp(1.375rem, 2.7vw, 1.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 780;
       margin-bottom: 0.65rem;
     }
 
     /* Hero */
+    .hero-section {
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.55) 0%, rgba(243, 239, 230, 0) 100%);
+    }
+
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
-      align-items: end;
+      gap: 1.5rem;
+      align-items: center;
     }
 
     .lead {
-      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      font-size: clamp(1.03125rem, 1.55vw, 1.15rem);
       line-height: 1.55;
       color: var(--ink-muted);
-      max-width: 62ch;
-      margin-bottom: 0;
+      max-width: 58ch;
+      margin-bottom: 1.25rem;
     }
 
     .hero-actions {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.55rem;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1rem;
     }
 
     .small-note {
       font-size: 0.9rem;
       color: var(--ink-muted);
+      font-weight: 500;
       margin-bottom: 0;
+    }
+
+    /* Hero Schematic Blueprint Card */
+    .schematic-card {
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-hard);
+      padding: 1rem 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .schematic-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(250, 247, 240, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+
+    .schematic-svg {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .pulse-dot {
+      offset-rotate: auto;
+      animation: flowMove 3.2s linear infinite;
+    }
+
+    .pulse-dot-2 {
+      animation-delay: -1.6s;
+    }
+
+    .pulse-dot-3 {
+      animation-delay: -0.8s;
+    }
+
+    @keyframes flowMove {
+      0% {
+        stroke-dashoffset: 64;
+      }
+      100% {
+        stroke-dashoffset: 0;
+      }
     }
 
     /* Buttons */
@@ -189,17 +281,17 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      min-height: 2.75rem;
-      padding: 0.65rem 1.2rem;
+      min-height: 2.85rem;
+      padding: 0.65rem 1.25rem;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
       font-size: 0.96875rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.25;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+      border: 1.5px solid var(--border);
+      transition: background-color 120ms ease, transform 120ms ease, box-shadow 120ms ease;
       max-width: 100%;
       text-align: center;
       word-break: break-word;
@@ -208,30 +300,36 @@
     .btn-primary {
       background-color: var(--accent);
       color: #ffffff;
-      box-shadow: 0 1px 2px rgba(23, 23, 21, 0.12);
+      box-shadow: var(--shadow-hard);
     }
 
     .btn-primary:hover {
       background-color: var(--accent-hover);
-      transform: translateY(-1px);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--border);
     }
 
     .btn-primary:active {
-      transform: translateY(0);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
     }
 
     .btn-on-dark {
       background-color: var(--ink-on-dark);
       color: var(--ink);
+      border-color: var(--ink-on-dark);
+      box-shadow: 3px 3px 0 var(--accent-on-dark);
     }
 
     .btn-on-dark:hover {
       background-color: #ffffff;
-      transform: translateY(-1px);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--accent-on-dark);
     }
 
     .btn-on-dark:active {
-      transform: translateY(0);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--accent-on-dark);
     }
 
     .btn-icon {
@@ -240,40 +338,46 @@
       flex-shrink: 0;
     }
 
-    /* How it works */
+    /* How it works — connected station rail */
     .steps {
       list-style: none;
       padding: 0;
-      margin: 0.9rem 0 0;
+      margin: 1rem 0 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.75rem;
+      gap: 0.85rem;
       counter-reset: step;
+      position: relative;
     }
 
     .step-card {
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1rem 1.05rem;
-      box-shadow: var(--shadow-card);
+      padding: 1.05rem 1.1rem;
+      box-shadow: var(--shadow-hard-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
       counter-increment: step;
+      position: relative;
     }
 
     .step-card::before {
       content: "0" counter(step);
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.8125rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      color: var(--accent);
-      background-color: var(--accent-soft);
+      color: #ffffff;
+      background-color: var(--ink);
       width: fit-content;
-      padding: 0.15rem 0.45rem;
+      padding: 0.18rem 0.5rem;
       border-radius: 5px;
+    }
+
+    .step-card:nth-child(3)::before {
+      background-color: var(--green);
     }
 
     .step-card p {
@@ -290,7 +394,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.35rem 1rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
     }
 
     .section-head-inline h2 {
@@ -303,25 +407,31 @@
       margin: 0;
     }
 
-    /* Browsable Examples */
+    /* Browsable Examples — Field-Guide Specimen Cards */
     .examples-grid {
       list-style: none;
       padding: 0;
       margin: 0;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.85rem;
+      gap: 0.9rem;
+      counter-reset: card;
     }
 
     .example-card {
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 1rem 1.1rem;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-hard-sm);
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      overflow: hidden;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .example-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-hard);
     }
 
     .example-meta {
@@ -329,34 +439,64 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      background-color: var(--bg-panel);
+      border-bottom: 1.5px solid var(--border);
     }
 
     .example-tag {
-      display: inline-block;
-      font-size: 0.78125rem;
-      font-weight: 600;
-      line-height: 1.3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 1.25;
       padding: 0.2rem 0.55rem;
       border-radius: 999px;
+      border: 1px solid currentColor;
       width: fit-content;
     }
 
+    .example-tag::before {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background-color: currentColor;
+      flex-shrink: 0;
+    }
+
     .example-tag-own {
-      background-color: var(--accent-soft);
-      color: var(--accent);
+      background-color: var(--green-soft);
+      color: var(--green);
     }
 
     .example-tag-possible {
-      background-color: var(--bg-subtle);
+      background-color: var(--blueprint-soft);
+      color: var(--blueprint);
+    }
+
+    .example-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--ink-muted);
-      border: 1px solid var(--border-strong);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .example-body {
+      padding: 0.95rem 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      flex: 1;
     }
 
     .example-title {
       font-size: 1.0625rem;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      font-weight: 780;
       color: var(--ink);
       margin: 0;
     }
@@ -364,18 +504,24 @@
     .example-details {
       margin: 0;
       display: grid;
-      gap: 0.45rem;
+      gap: 0.5rem;
       font-size: 0.9375rem;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .example-row {
       margin: 0;
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--border-soft);
+    }
+
+    .example-row-built {
+      border-left-color: var(--accent);
     }
 
     .example-row dt {
       display: inline;
-      font-weight: 650;
+      font-weight: 700;
       color: var(--ink);
     }
 
@@ -410,7 +556,12 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.84375rem;
-      color: var(--ink-muted);
+      font-weight: 650;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.6rem;
       margin: 0;
     }
 
@@ -418,7 +569,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.4rem;
     }
 
     .pager-btn {
@@ -429,39 +580,43 @@
       min-width: 2.35rem;
       padding: 0.35rem 0.7rem;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border);
       background-color: var(--surface);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
+      box-shadow: var(--shadow-hard-sm);
       cursor: pointer;
-      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease, color 110ms ease;
     }
 
-    .pager-btn:hover:not([aria-disabled="true"]) {
-      background-color: var(--bg-subtle);
-      border-color: var(--ink-muted);
+    .pager-btn:hover:not([aria-disabled="true"]):not([aria-current="page"]) {
+      background-color: var(--bg-panel);
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-hard);
     }
 
     .pager-btn[aria-current="page"] {
       background-color: var(--ink);
-      border-color: var(--ink);
       color: var(--ink-on-dark);
+      box-shadow: none;
+      transform: translate(1px, 1px);
     }
 
     .pager-btn[aria-disabled="true"] {
       opacity: 0.42;
+      box-shadow: none;
       cursor: default;
     }
 
-    /* Calculator */
+    /* Calculator — Hardware Console Instrument */
     .calc-shell {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-hard);
       overflow: hidden;
     }
 
@@ -471,7 +626,7 @@
 
     .calc-noscript {
       padding: 1.25rem;
-      background-color: var(--bg-subtle);
+      background-color: var(--surface);
       color: var(--ink);
     }
 
@@ -481,7 +636,7 @@
 
     .calc-noscript a {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .calc-app {
@@ -496,27 +651,29 @@
     }
 
     .calc-group {
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 0.7rem 0.9rem 0.8rem;
+      padding: 0.65rem 0.9rem 0.8rem;
       margin: 0;
-      background-color: var(--bg);
+      background-color: var(--surface);
       min-width: 0;
     }
 
     .calc-group legend {
-      font-weight: 650;
+      font-weight: 750;
       font-size: 0.9375rem;
       color: var(--ink);
-      padding: 0 0.35rem;
-      margin-left: -0.35rem;
+      padding: 0.1rem 0.45rem;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
     }
 
     .slider-pair {
       display: grid;
       grid-template-columns: 1fr;
       gap: 0.65rem;
-      margin-top: 0.35rem;
+      margin-top: 0.45rem;
     }
 
     .control-block {
@@ -536,24 +693,24 @@
     .control-label {
       font-size: 0.875rem;
       color: var(--ink-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .control-label-strong {
       color: var(--ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .control-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.8125rem;
-      font-weight: 650;
+      font-weight: 750;
       color: var(--ink);
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 0.1rem 0.5rem;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 5px;
+      padding: 0.1rem 0.48rem;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -561,21 +718,23 @@
     .slider-wrap {
       display: flex;
       align-items: center;
-      min-height: 2.1rem;
+      min-height: 2.15rem;
     }
 
+    /* Hardware fader range input */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 0.4rem;
-      border-radius: 999px;
+      height: 0.55rem;
+      border-radius: 4px;
+      border: 1.5px solid var(--border);
       background: linear-gradient(
         to right,
         var(--accent) 0%,
         var(--accent) var(--pct, 50%),
-        var(--border-strong) var(--pct, 50%),
-        var(--border-strong) 100%
+        var(--bg) var(--pct, 50%),
+        var(--bg) 100%
       );
       cursor: pointer;
       margin: 0;
@@ -584,33 +743,49 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 1.3rem;
-      height: 1.3rem;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 1px 4px rgba(23, 23, 21, 0.2);
-      transition: transform 120ms ease;
+      width: 1.55rem;
+      height: 1.25rem;
+      border-radius: 4px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 44%,
+          var(--border) 44%,
+          var(--border) 56%,
+          transparent 56%
+        ),
+        var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 1px 2px 0 var(--border);
+      transition: transform 100ms ease;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
     input[type="range"]::-moz-range-track {
-      height: 0.4rem;
-      border-radius: 999px;
+      height: 0.55rem;
+      border-radius: 4px;
       background: transparent;
     }
 
     input[type="range"]::-moz-range-thumb {
-      width: 1.3rem;
-      height: 1.3rem;
-      border-radius: 50%;
-      background: var(--surface);
-      border: 2.5px solid var(--accent);
-      box-shadow: 0 1px 4px rgba(23, 23, 21, 0.2);
-      transition: transform 120ms ease;
+      width: 1.55rem;
+      height: 1.25rem;
+      border-radius: 4px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 44%,
+          var(--border) 44%,
+          var(--border) 56%,
+          transparent 56%
+        ),
+        var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 1px 2px 0 var(--border);
+      transition: transform 100ms ease;
     }
 
     .calc-extras {
@@ -618,7 +793,10 @@
       grid-template-columns: 1fr;
       gap: 0.85rem;
       align-items: end;
-      padding-top: 0.15rem;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.9rem;
     }
 
     .cost-field {
@@ -626,24 +804,19 @@
       align-items: center;
       width: 100%;
       max-width: 14rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border-strong);
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      transition: border-color 150ms ease;
-    }
-
-    .cost-field:focus-within {
-      border-color: var(--accent);
     }
 
     .cost-prefix {
       padding: 0.45rem 0.65rem;
-      background-color: var(--bg-subtle);
-      color: var(--ink-muted);
+      background-color: var(--bg-panel);
+      color: var(--ink);
       font-family: var(--font-mono);
-      font-weight: 650;
-      border-right: 1px solid var(--border);
+      font-weight: 750;
+      border-right: 1.5px solid var(--border);
       user-select: none;
     }
 
@@ -655,6 +828,7 @@
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.96875rem;
+      font-weight: 650;
       color: var(--ink);
       background: transparent;
     }
@@ -664,26 +838,48 @@
     }
 
     .cost-field:has(.cost-input:focus-visible) {
-      outline: 2px solid var(--accent);
+      outline: 2.5px solid var(--accent);
       outline-offset: 2px;
     }
 
-    /* Result panel */
+    /* Dark OLED Readout Screen */
     .calc-result {
       background-color: var(--surface-dark);
+      background-image: radial-gradient(rgba(250, 247, 240, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
       color: var(--ink-on-dark);
-      padding: clamp(1.25rem, 3vw, 1.75rem);
+      padding: clamp(1.25rem, 3vw, 1.85rem);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 0.8rem;
+      gap: 0.85rem;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .result-leds {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .led {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 50%;
+      background-color: var(--green-on-dark);
+      box-shadow: 0 0 8px rgba(79, 209, 165, 0.7);
+    }
+
+    .led.is-idle {
+      background-color: var(--ink-muted-on-dark);
+      box-shadow: none;
     }
 
     .result-headline {
-      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      font-weight: 750;
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent-on-dark);
       margin: 0;
@@ -691,6 +887,28 @@
 
     .result-headline.is-empty {
       color: var(--ink-on-dark);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 0.65rem;
+      border-radius: 4px;
+      background-color: var(--surface-dark-2);
+      border: 1px solid rgba(250, 247, 240, 0.18);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: repeating-linear-gradient(
+        -55deg,
+        var(--accent-on-dark),
+        var(--accent-on-dark) 8px,
+        #f26b34 8px,
+        #f26b34 16px
+      );
+      transition: width 180ms ease;
     }
 
     .result-detail {
@@ -702,9 +920,10 @@
     }
 
     .result-cost {
-      font-size: 1.0625rem;
-      font-weight: 650;
-      color: var(--ink-on-dark);
+      font-family: var(--font-mono);
+      font-size: 1.03125rem;
+      font-weight: 750;
+      color: var(--green-on-dark);
       font-variant-numeric: tabular-nums;
       margin: 0;
     }
@@ -739,6 +958,11 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      box-shadow: var(--shadow-hard-sm);
     }
 
     .how-body {
@@ -750,25 +974,32 @@
     }
 
     .contact-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
+      background-color: var(--surface-dark);
+      color: var(--ink-on-dark);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: clamp(1.25rem, 3vw, 1.65rem);
-      box-shadow: var(--shadow-card);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      box-shadow: var(--shadow-hard);
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
     .contact-card h2 {
       margin-bottom: 0;
+      color: var(--ink-on-dark);
+    }
+
+    .contact-card .small-note {
+      color: var(--ink-muted-on-dark);
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid var(--border);
+      background-color: var(--surface);
       padding-top: 1.15rem;
       padding-bottom: 1.5rem;
       color: var(--ink-muted);
@@ -785,19 +1016,20 @@
 
     .site-footer p {
       margin: 0;
+      font-weight: 550;
     }
 
     .footer-link {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      color: var(--ink-muted);
+      color: var(--ink);
       text-decoration: none;
-      font-weight: 550;
+      font-weight: 650;
     }
 
     .footer-link:hover {
-      color: var(--ink);
+      color: var(--accent);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -808,7 +1040,8 @@
       outline-offset: 2px;
     }
 
-    .calc-result :focus-visible {
+    .calc-result :focus-visible,
+    .contact-card :focus-visible {
       outline-color: var(--accent-on-dark);
     }
 
@@ -816,12 +1049,17 @@
     @media (max-width: 359px) {
       .btn {
         font-size: 0.9rem;
-        padding: 0.65rem 0.95rem;
+        padding: 0.6rem 0.9rem;
+      }
+
+      .examples-pager {
+        gap: 0.25rem;
       }
 
       .pager-btn {
-        padding: 0.3rem 0.55rem;
-        min-width: 2.1rem;
+        font-size: 0.8125rem;
+        padding: 0.28rem 0.45rem;
+        min-width: 1.85rem;
       }
     }
 
@@ -850,25 +1088,43 @@
       }
     }
 
-    @media (min-width: 820px) {
+    @media (min-width: 860px) {
       .hero-grid {
-        grid-template-columns: 1.45fr 0.75fr;
-        gap: 2.25rem;
-        align-items: center;
-      }
-
-      .hero-actions {
-        align-items: flex-start;
-        justify-self: end;
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 2rem;
       }
 
       .steps {
         grid-template-columns: repeat(3, 1fr);
-        gap: 0.95rem;
+        gap: 1.15rem;
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 2rem;
+        right: 2rem;
+        top: 50%;
+        height: 2px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--border) 0 6px,
+          transparent 6px 12px
+        );
+        z-index: 0;
+      }
+
+      .step-card {
+        z-index: 1;
       }
 
       .calc-app {
         grid-template-columns: 1.45fr 0.95fr;
+      }
+
+      .calc-result {
+        border-top: 0;
+        border-left: 1.5px solid var(--border);
       }
 
       .closing-grid {
@@ -889,6 +1145,9 @@
 
       .btn-primary:hover,
       .btn-on-dark:hover,
+      .topbar-link:hover,
+      .example-card:hover,
+      .pager-btn:hover,
       input[type="range"]::-webkit-slider-thumb:hover {
         transform: none;
       }
@@ -900,8 +1159,8 @@
     <div class="wrap topbar-inner">
       <div class="wordmark">
         <svg class="wordmark-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect width="24" height="24" rx="6" fill="#171715"/>
-          <path d="M5.5 12h3.5l1.75-3.25L13.25 15l1.75-3h3.5" stroke="#E36538" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="24" height="24" rx="5" fill="#141412"/>
+          <path d="M5 12h3.5l1.75-3.75L13 15.75 15 12h4" stroke="#FF8552" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>Corey Hivner</span>
       </div>
@@ -915,21 +1174,86 @@
   </header>
 
   <main>
-    <section class="section" aria-labelledby="hero-heading">
+    <section class="section hero-section" aria-labelledby="hero-heading">
       <div class="wrap hero-grid">
         <div>
-          <h1 id="hero-heading">Find where the work breaks. Then automate it.</h1>
+          <h1 id="hero-heading">Find where the work <span class="h1-break">breaks.</span> Then automate it.</h1>
           <p class="lead">I work like a business analyst who builds. I map how your work really happens, write down what it should do, and automate the parts that waste your people's time. Three automations, three weeks, one fixed price.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:me@chivner.com">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Email me@chivner.com</span>
+            </a>
+            <p class="small-note">A 15-minute call. No jargon, no deck.</p>
+          </div>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="mailto:me@chivner.com">
-            <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
-              <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Email me@chivner.com</span>
-          </a>
-          <p class="small-note">A 15-minute call. No jargon, no deck.</p>
+
+        <div class="schematic-card" aria-hidden="true">
+          <svg class="schematic-svg" viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tangled left inputs -->
+            <g transform="translate(18 22) rotate(-3)">
+              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+              <path d="M12 12h28M12 20h18" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            </g>
+            <g transform="translate(24 82) rotate(2)">
+              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+              <path d="M12 12h34M12 20h22" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            </g>
+            <g transform="translate(16 142) rotate(-2)">
+              <rect width="74" height="32" rx="6" fill="#23221E" stroke="#FF8552" stroke-width="1.5"/>
+              <path d="M12 12h24M12 20h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+              <circle cx="60" cy="16" r="4" fill="#FF8552"/>
+            </g>
+
+            <!-- Broken / tangled wires left -> hub -->
+            <path d="M92 38 C 122 38, 118 82, 146 86" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+            <path d="M98 98 C 120 98, 122 100, 146 100" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+            <path d="M90 158 C 122 158, 118 118, 146 114" stroke="#FF8552" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+
+            <!-- Animated flow pulses left -->
+            <path class="pulse-dot" d="M92 38 C 122 38, 118 82, 146 86" stroke="#FF8552" stroke-width="2.2" stroke-dasharray="10 54" stroke-linecap="round"/>
+            <path class="pulse-dot pulse-dot-2" d="M98 98 C 120 98, 122 100, 146 100" stroke="#FF8552" stroke-width="2.2" stroke-dasharray="10 54" stroke-linecap="round"/>
+            <path class="pulse-dot pulse-dot-3" d="M90 158 C 122 158, 118 118, 146 114" stroke="#FF8552" stroke-width="2.2" stroke-dasharray="10 54" stroke-linecap="round"/>
+
+            <!-- Center junction / 3-week fix hub -->
+            <rect x="146" y="56" width="68" height="88" rx="10" fill="#1E1D1A" stroke="#FAF7F0" stroke-width="1.75"/>
+            <path d="M162 100h10l4-10 6 20 5-10h11" stroke="#FF8552" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="158" cy="69" r="3" fill="#4FD1A5"/>
+            <circle cx="168" cy="69" r="3" fill="#FF8552"/>
+            <circle cx="178" cy="69" r="3" fill="#FAF7F0" opacity="0.4"/>
+
+            <!-- Clean orthogonal wires hub -> right -->
+            <path d="M214 84 H 242 V 42 H 266" stroke="#4FD1A5" stroke-width="1.6" opacity="0.45"/>
+            <path d="M214 100 H 266" stroke="#4FD1A5" stroke-width="1.6" opacity="0.45"/>
+            <path d="M214 116 H 242 V 158 H 266" stroke="#4FD1A5" stroke-width="1.6" opacity="0.45"/>
+
+            <!-- Animated flow pulses right -->
+            <path class="pulse-dot" d="M214 84 H 242 V 42 H 266" stroke="#4FD1A5" stroke-width="2.4" stroke-dasharray="12 52" stroke-linecap="round"/>
+            <path class="pulse-dot pulse-dot-2" d="M214 100 H 266" stroke="#4FD1A5" stroke-width="2.4" stroke-dasharray="12 52" stroke-linecap="round"/>
+            <path class="pulse-dot pulse-dot-3" d="M214 116 H 242 V 158 H 266" stroke="#4FD1A5" stroke-width="2.4" stroke-dasharray="12 52" stroke-linecap="round"/>
+
+            <!-- Aligned clean outputs -->
+            <g transform="translate(266 26)">
+              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(266 84)">
+              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(266 142)">
+              <rect width="78" height="32" rx="6" fill="#182C25" stroke="#4FD1A5" stroke-width="1.5"/>
+              <path d="m14 16 4 4 8-8" stroke="#4FD1A5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 16h30" stroke="#FAF7F0" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
         </div>
       </div>
     </section>
@@ -961,177 +1285,225 @@
           <li class="example-card" data-entry="1">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">01/16</span>
             </div>
-            <h3 class="example-title">Moving online stores to a modern setup</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Online stores were stuck on older platforms that were slow to change.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>Moved the stores onto modern Shopify storefronts and wrote the playbooks for each type of move.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Moving online stores to a modern setup</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Online stores were stuck on older platforms that were slow to change.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>Moved the stores onto modern Shopify storefronts and wrote the playbooks for each type of move.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="2">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">02/16</span>
             </div>
-            <h3 class="example-title">From client request to shipped change</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Client requests arrived by hand and had to be logged, sized up and passed along one at a time.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A flow that logs the request, scopes it, turns it into a change for review, and sends the client an update. Built in 2024-2025.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">From client request to shipped change</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Client requests arrived by hand and had to be logged, sized up and passed along one at a time.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A flow that logs the request, scopes it, turns it into a change for review, and sends the client an update. Built in 2024-2025.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="3">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">03/16</span>
             </div>
-            <h3 class="example-title">One-line commands for a delivery team</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>A team kept repeating the same multi-step tasks by hand.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A set of 14 reusable commands that turned those steps into one-line actions.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">One-line commands for a delivery team</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>A team kept repeating the same multi-step tasks by hand.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A set of 14 reusable commands that turned those steps into one-line actions.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="4">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">04/16</span>
             </div>
-            <h3 class="example-title">A first pass at support tickets</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Support tickets waited for a person to look at them.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that took the first pass at each ticket. Built in 2024-2025.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A first pass at support tickets</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Support tickets waited for a person to look at them.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that took the first pass at each ticket. Built in 2024-2025.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="5">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">05/16</span>
             </div>
-            <h3 class="example-title">A daily briefing in a human voice</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>A daily summary read like a machine wrote it, and sometimes sounded more sure than it should.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A daily text that sums up your day in a plain, human voice. Anything the system cannot verify gets left out.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A daily briefing in a human voice</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>A daily summary read like a machine wrote it, and sometimes sounded more sure than it should.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A daily text that sums up your day in a plain, human voice. Anything the system cannot verify gets left out.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="6">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">06/16</span>
             </div>
-            <h3 class="example-title">Agents with limits on changing themselves</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Agents needed to get better without anyone fixing every problem by hand, and without running loose.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that can propose fixes to their own behavior, with a person approving every change and the interface off limits.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Agents with limits on changing themselves</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Agents needed to get better without anyone fixing every problem by hand, and without running loose.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that can propose fixes to their own behavior, with a person approving every change and the interface off limits.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="7">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">07/16</span>
             </div>
-            <h3 class="example-title">A family recipe app</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Planning a week of dinners and then shopping for it was scattered across notes and tabs.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A recipe app that scales recipes, builds a grocery list from a week of meals, and never deletes what is already on your list.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A family recipe app</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Planning a week of dinners and then shopping for it was scattered across notes and tabs.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A recipe app that scales recipes, builds a grocery list from a week of meals, and never deletes what is already on your list.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="8">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">08/16</span>
             </div>
-            <h3 class="example-title">A breathing-pace app with a debrief</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>A breathing routine gave no easy way to see whether it did anything.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>An app that paces the breathing, records each session, and sends a short plain-language debrief afterward.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A breathing-pace app with a debrief</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>A breathing routine gave no easy way to see whether it did anything.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>An app that paces the breathing, records each session, and sends a short plain-language debrief afterward.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="9">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">09/16</span>
             </div>
-            <h3 class="example-title">A career assessment that reads a resume as evidence</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Resume tools mostly try to polish a resume. Few say what it shows about a person.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A free assessment tool that treats the resume as evidence instead of polishing it.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A career assessment that reads a resume as evidence</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Resume tools mostly try to polish a resume. Few say what it shows about a person.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A free assessment tool that treats the resume as evidence instead of polishing it.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="10">
             <div class="example-meta">
               <span class="example-tag example-tag-own">From my own work</span>
+              <span class="example-num" aria-hidden="true">10/16</span>
             </div>
-            <h3 class="example-title">A personal dashboard for training and recovery</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Watch data sat in an app and never turned into a weekly decision.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A dashboard that pulls watch data into a spreadsheet and writes a weekly review.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A personal dashboard for training and recovery</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Watch data sat in an app and never turned into a weekly decision.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A dashboard that pulls watch data into a spreadsheet and writes a weekly review.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="11">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">11/16</span>
             </div>
-            <h3 class="example-title">Procedures that run themselves</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>A written procedure only works if someone remembers every step.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A checklist where every step gets an owner, a reminder and a log.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Procedures that run themselves</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>A written procedure only works if someone remembers every step.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A checklist where every step gets an owner, a reminder and a log.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="12">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">12/16</span>
             </div>
-            <h3 class="example-title">A chief of staff for a busy leader</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>A leader's inbox and calendar eat the day, and small decisions get buried.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>An agent that watches the inbox and calendar, drafts replies, flags what needs a decision, and asks before it sends anything.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A chief of staff for a busy leader</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>A leader's inbox and calendar eat the day, and small decisions get buried.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>An agent that watches the inbox and calendar, drafts replies, flags what needs a decision, and asks before it sends anything.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="13">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">13/16</span>
             </div>
-            <h3 class="example-title">Agents that answer their own questions</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>People email for help with things the agent could work out itself.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that answer their own 'how do I get it to do X' questions before anyone has to ask.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Agents that answer their own questions</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>People email for help with things the agent could work out itself.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>Agents that answer their own 'how do I get it to do X' questions before anyone has to ask.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="14">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">14/16</span>
             </div>
-            <h3 class="example-title">Contracts that land in the right system</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Contracts sit in scattered documents and nobody can search them.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A pipeline that files contracts in the right system with the key details pulled out.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Contracts that land in the right system</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Contracts sit in scattered documents and nobody can search them.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A pipeline that files contracts in the right system with the key details pulled out.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="15">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">15/16</span>
             </div>
-            <h3 class="example-title">Requests that reach the right person</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Requests arrive by email or form and get forwarded by hand.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>Routing that sends each request to the right person with the details filled in.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">Requests that reach the right person</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Requests arrive by email or form and get forwarded by hand.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>Routing that sends each request to the right person with the details filled in.</dd></div>
+              </dl>
+            </div>
           </li>
 
           <li class="example-card" data-entry="16">
             <div class="example-meta">
               <span class="example-tag example-tag-possible">An example of what is possible</span>
+              <span class="example-num" aria-hidden="true">16/16</span>
             </div>
-            <h3 class="example-title">A weekly summary that writes itself</h3>
-            <dl class="example-details">
-              <div class="example-row"><dt>Problem</dt><dd>Someone spends Friday afternoon figuring out what is open and what is late.</dd></div>
-              <div class="example-row example-row-built"><dt>Built</dt><dd>A weekly summary of what is open and what is late, written automatically.</dd></div>
-            </dl>
+            <div class="example-body">
+              <h3 class="example-title">A weekly summary that writes itself</h3>
+              <dl class="example-details">
+                <div class="example-row"><dt>Problem</dt><dd>Someone spends Friday afternoon figuring out what is open and what is late.</dd></div>
+                <div class="example-row example-row-built"><dt>Built</dt><dd>A weekly summary of what is open and what is late, written automatically.</dd></div>
+              </dl>
+            </div>
           </li>
         </ul>
 
@@ -1259,7 +1631,13 @@
             </div>
 
             <div class="calc-result" aria-live="polite">
+              <div class="result-leds" aria-hidden="true">
+                <span class="led" id="result-led"></span>
+              </div>
               <p class="result-headline" id="result-headline">About 23 hours a month back</p>
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-fill" id="meter-fill"></div>
+              </div>
               <p class="result-detail" id="result-detail">That is 45 hours a month on reports, documents and requests, and a computer could take about 50% of it.</p>
               <p class="result-cost" id="result-cost" hidden></p>
               <p class="result-note">A rough estimate from your own numbers, not a promise. We would check the real numbers in week one.</p>
@@ -1287,7 +1665,7 @@
 
         <section class="contact-card" aria-labelledby="contact-heading">
           <h2 id="contact-heading">Say hello</h2>
-          <a class="btn btn-primary" href="mailto:me@chivner.com?subject=Three-week%20sprint">
+          <a class="btn btn-on-dark" href="mailto:me@chivner.com?subject=Three-week%20sprint">
             <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
               <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1391,6 +1769,8 @@
       const resultDetail = document.getElementById('result-detail');
       const resultCost = document.getElementById('result-cost');
       const resultEmail = document.getElementById('result-email');
+      const meterFill = document.getElementById('meter-fill');
+      const resultLed = document.getElementById('result-led');
 
       const sliders = [
         inputs.reportsCount,
@@ -1443,6 +1823,8 @@
         if (weeklyMinutes === 0) {
           resultHeadline.textContent = 'Move a slider to start';
           resultHeadline.classList.add('is-empty');
+          resultLed.classList.add('is-idle');
+          meterFill.style.width = '0%';
           resultDetail.hidden = true;
           resultDetail.textContent = '';
           resultCost.hidden = true;
@@ -1458,6 +1840,8 @@
 
         resultHeadline.textContent = 'About ' + hoursBackRounded.toLocaleString('en-US') + ' hours a month back';
         resultHeadline.classList.remove('is-empty');
+        resultLed.classList.remove('is-idle');
+        meterFill.style.width = share + '%';
 
         resultDetail.hidden = false;
         resultDetail.textContent =
