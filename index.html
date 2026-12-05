@@ -743,21 +743,10 @@
 
     .how-body {
       color: var(--ink-muted);
-      font-size: 1rem;
-      margin-bottom: 0.9rem;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      margin-bottom: 0;
       max-width: 58ch;
-    }
-
-    .proof-box {
-      margin: 0;
-      padding: 0.95rem 1.1rem;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3.5px solid var(--accent);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
-      color: var(--ink);
-      font-size: 0.96875rem;
-      box-shadow: var(--shadow-card);
     }
 
     .contact-card {
@@ -1177,72 +1166,72 @@
           <div class="calc-app">
             <div class="calc-inputs">
               <fieldset class="calc-group">
-                <legend>Quotes or proposals written</legend>
+                <legend>Reports or summaries pulled together</legend>
                 <div class="slider-pair">
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="quotes-count">Per week</label>
-                      <output class="control-value" id="quotes-count-out" for="quotes-count">10</output>
+                      <label class="control-label" for="reports-count">Per week</label>
+                      <output class="control-value" id="reports-count-out" for="reports-count">10</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="quotes-count" min="0" max="50" step="1" value="10">
+                      <input type="range" id="reports-count" min="0" max="50" step="1" value="10">
                     </div>
                   </div>
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="quotes-mins">Minutes each</label>
-                      <output class="control-value" id="quotes-mins-out" for="quotes-mins">30 min</output>
+                      <label class="control-label" for="reports-mins">Minutes each</label>
+                      <output class="control-value" id="reports-mins-out" for="reports-mins">30 min</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="quotes-mins" min="5" max="120" step="5" value="30">
+                      <input type="range" id="reports-mins" min="5" max="120" step="5" value="30">
                     </div>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="calc-group">
-                <legend>Invoices or reports sent</legend>
+                <legend>Documents filed or data updated</legend>
                 <div class="slider-pair">
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="invoices-count">Per week</label>
-                      <output class="control-value" id="invoices-count-out" for="invoices-count">20</output>
+                      <label class="control-label" for="docs-count">Per week</label>
+                      <output class="control-value" id="docs-count-out" for="docs-count">20</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="invoices-count" min="0" max="100" step="1" value="20">
+                      <input type="range" id="docs-count" min="0" max="100" step="1" value="20">
                     </div>
                   </div>
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="invoices-mins">Minutes each</label>
-                      <output class="control-value" id="invoices-mins-out" for="invoices-mins">10 min</output>
+                      <label class="control-label" for="docs-mins">Minutes each</label>
+                      <output class="control-value" id="docs-mins-out" for="docs-mins">10 min</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="invoices-mins" min="2" max="60" step="1" value="10">
+                      <input type="range" id="docs-mins" min="2" max="60" step="1" value="10">
                     </div>
                   </div>
                 </div>
               </fieldset>
 
               <fieldset class="calc-group">
-                <legend>Customer follow-ups</legend>
+                <legend>Requests or tickets triaged</legend>
                 <div class="slider-pair">
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="followups-count">Per week</label>
-                      <output class="control-value" id="followups-count-out" for="followups-count">25</output>
+                      <label class="control-label" for="requests-count">Per week</label>
+                      <output class="control-value" id="requests-count-out" for="requests-count">25</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="followups-count" min="0" max="100" step="1" value="25">
+                      <input type="range" id="requests-count" min="0" max="100" step="1" value="25">
                     </div>
                   </div>
                   <div class="control-block">
                     <div class="control-header">
-                      <label class="control-label" for="followups-mins">Minutes each</label>
-                      <output class="control-value" id="followups-mins-out" for="followups-mins">5 min</output>
+                      <label class="control-label" for="requests-mins">Minutes each</label>
+                      <output class="control-value" id="requests-mins-out" for="requests-mins">5 min</output>
                     </div>
                     <div class="slider-wrap">
-                      <input type="range" id="followups-mins" min="1" max="30" step="1" value="5">
+                      <input type="range" id="requests-mins" min="1" max="30" step="1" value="5">
                     </div>
                   </div>
                 </div>
@@ -1271,11 +1260,11 @@
 
             <div class="calc-result" aria-live="polite">
               <p class="result-headline" id="result-headline">About 23 hours a month back</p>
-              <p class="result-detail" id="result-detail">That is 45 hours a month on quotes, invoices and follow-ups, and a computer could take about 50% of it.</p>
+              <p class="result-detail" id="result-detail">That is 45 hours a month on reports, documents and requests, and a computer could take about 50% of it.</p>
               <p class="result-cost" id="result-cost" hidden></p>
               <p class="result-note">A rough estimate from your own numbers, not a promise. We would check the real numbers in week one.</p>
               <div class="result-action">
-                <a class="btn btn-on-dark" id="result-email" href="mailto:me@chivner.com?subject=Three-week%20sprint&amp;body=My%20numbers%3A%2010%2Fweek%2C%2020%2Fweek%2C%2025%2Fweek.%20Estimate%3A%20about%2023%20hours%20a%20month.">
+                <a class="btn btn-on-dark" id="result-email" href="mailto:me@chivner.com?subject=Three-week%20sprint&amp;body=My%20numbers%3A%2010%20reports%2Fweek%2C%2020%20documents%2Fweek%2C%2025%20requests%2Fweek.%20Estimate%3A%20about%2023%20hours%20a%20month.">
                   <svg class="btn-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                     <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.6"/>
                     <path d="m3.5 5.5 6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1294,7 +1283,6 @@
         <section class="how-block" aria-labelledby="work-heading">
           <h2 id="work-heading">How I work</h2>
           <p class="how-body">I do not sell a platform. I find where the process breaks, build the fix, and hand it over so your people can run it.</p>
-          <p class="proof-box">I did this for a global contracts team: sales and legal, scattered documents, structured data in Salesforce.</p>
         </section>
 
         <section class="contact-card" aria-labelledby="contact-heading">
@@ -1379,23 +1367,23 @@
       const WEEKS_PER_MONTH = 4.33;
 
       const inputs = {
-        quotesCount: document.getElementById('quotes-count'),
-        quotesMins: document.getElementById('quotes-mins'),
-        invoicesCount: document.getElementById('invoices-count'),
-        invoicesMins: document.getElementById('invoices-mins'),
-        followupsCount: document.getElementById('followups-count'),
-        followupsMins: document.getElementById('followups-mins'),
+        reportsCount: document.getElementById('reports-count'),
+        reportsMins: document.getElementById('reports-mins'),
+        docsCount: document.getElementById('docs-count'),
+        docsMins: document.getElementById('docs-mins'),
+        requestsCount: document.getElementById('requests-count'),
+        requestsMins: document.getElementById('requests-mins'),
         sharePct: document.getElementById('share-pct'),
         hourlyCost: document.getElementById('hourly-cost')
       };
 
       const outputs = {
-        quotesCount: document.getElementById('quotes-count-out'),
-        quotesMins: document.getElementById('quotes-mins-out'),
-        invoicesCount: document.getElementById('invoices-count-out'),
-        invoicesMins: document.getElementById('invoices-mins-out'),
-        followupsCount: document.getElementById('followups-count-out'),
-        followupsMins: document.getElementById('followups-mins-out'),
+        reportsCount: document.getElementById('reports-count-out'),
+        reportsMins: document.getElementById('reports-mins-out'),
+        docsCount: document.getElementById('docs-count-out'),
+        docsMins: document.getElementById('docs-mins-out'),
+        requestsCount: document.getElementById('requests-count-out'),
+        requestsMins: document.getElementById('requests-mins-out'),
         sharePct: document.getElementById('share-pct-out')
       };
 
@@ -1405,12 +1393,12 @@
       const resultEmail = document.getElementById('result-email');
 
       const sliders = [
-        inputs.quotesCount,
-        inputs.quotesMins,
-        inputs.invoicesCount,
-        inputs.invoicesMins,
-        inputs.followupsCount,
-        inputs.followupsMins,
+        inputs.reportsCount,
+        inputs.reportsMins,
+        inputs.docsCount,
+        inputs.docsMins,
+        inputs.requestsCount,
+        inputs.requestsMins,
         inputs.sharePct
       ];
 
@@ -1429,28 +1417,28 @@
       }
 
       function update() {
-        const quotes = Number(inputs.quotesCount.value);
-        const quotesMins = Number(inputs.quotesMins.value);
-        const invoices = Number(inputs.invoicesCount.value);
-        const invoicesMins = Number(inputs.invoicesMins.value);
-        const followups = Number(inputs.followupsCount.value);
-        const followupsMins = Number(inputs.followupsMins.value);
+        const reports = Number(inputs.reportsCount.value);
+        const reportsMins = Number(inputs.reportsMins.value);
+        const docs = Number(inputs.docsCount.value);
+        const docsMins = Number(inputs.docsMins.value);
+        const requests = Number(inputs.requestsCount.value);
+        const requestsMins = Number(inputs.requestsMins.value);
         const share = Number(inputs.sharePct.value);
 
-        outputs.quotesCount.textContent = quotes;
-        outputs.quotesMins.textContent = quotesMins + ' min';
-        outputs.invoicesCount.textContent = invoices;
-        outputs.invoicesMins.textContent = invoicesMins + ' min';
-        outputs.followupsCount.textContent = followups;
-        outputs.followupsMins.textContent = followupsMins + ' min';
+        outputs.reportsCount.textContent = reports;
+        outputs.reportsMins.textContent = reportsMins + ' min';
+        outputs.docsCount.textContent = docs;
+        outputs.docsMins.textContent = docsMins + ' min';
+        outputs.requestsCount.textContent = requests;
+        outputs.requestsMins.textContent = requestsMins + ' min';
         outputs.sharePct.textContent = share + '%';
 
         sliders.forEach(updateSliderFill);
 
         const weeklyMinutes =
-          quotes * quotesMins +
-          invoices * invoicesMins +
-          followups * followupsMins;
+          reports * reportsMins +
+          docs * docsMins +
+          requests * requestsMins;
 
         if (weeklyMinutes === 0) {
           resultHeadline.textContent = 'Move a slider to start';
@@ -1475,7 +1463,7 @@
         resultDetail.textContent =
           'That is ' +
           monthlyHoursRounded.toLocaleString('en-US') +
-          ' hours a month on quotes, invoices and follow-ups, and a computer could take about ' +
+          ' hours a month on reports, documents and requests, and a computer could take about ' +
           share +
           '% of it.';
 
@@ -1498,12 +1486,12 @@
 
         const mailBody =
           'My numbers: ' +
-          quotes +
-          '/week, ' +
-          invoices +
-          '/week, ' +
-          followups +
-          '/week. Estimate: about ' +
+          reports +
+          ' reports/week, ' +
+          docs +
+          ' documents/week, ' +
+          requests +
+          ' requests/week. Estimate: about ' +
           hoursBackRounded.toLocaleString('en-US') +
           ' hours a month.';
 
